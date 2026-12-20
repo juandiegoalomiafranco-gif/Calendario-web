@@ -74,7 +74,9 @@ La app tiene que abrir en menos de un segundo, también con mala señal:
   Realtime, Google, siembras, service worker) va por `trasPrimerPintado` o
   `cuandoHayaCalma` de `src/lib/arranque.ts`.
 - **Animación de inicio**: CSS en línea en `index.html` (pinta antes que el JS);
-  `arranque.ts` la retira en cuanto React pinta. No debe añadir espera.
+  `arranque.ts` la retira cuando React pinta, pero nunca antes de ~1,5 s (`MINIMO` en
+  `index.html`): el dueño pidió que se alcance a ver entera. No la alargues más; con
+  «Reducir movimiento» se queda en 350 ms.
 - `vite.config.ts` separa React y Supabase en archivos propios para que su caché
   sobreviva a los despliegues.
 

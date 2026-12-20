@@ -53,8 +53,10 @@
        * su hoja bloquea el pintado, así que ya está cuando esto se ve, y el tema claro u
        * oscuro ya lo puso el script de arriba.
        *
-       * No añade espera: la quita la app en cuanto ha pintado la primera pantalla (ver
-       * src/lib/arranque.ts). Es fija y encima de todo, así que no toca el armazón.
+       * Se queda lo justo para verse entera (~1,5 s; ver el script de abajo) y la quita
+       * la app cuando ya pintó la primera pantalla (src/lib/arranque.ts): mientras dura,
+       * la app termina de cargar por detrás. Es fija y encima de todo, así que no toca el
+       * armazón.
        */
       #splash {
         position: fixed;
@@ -66,7 +68,7 @@
         padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
           env(safe-area-inset-left);
         background-color: rgb(var(--bg));
-        transition: opacity 0.25s ease;
+        transition: opacity 0.35s ease;
       }
       #splash.fuera {
         opacity: 0;
@@ -76,13 +78,18 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        animation: s-entrar 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation: s-entrar 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
       .splash-marca svg {
         width: 84px;
         height: 84px;
         border-radius: 19px;
         box-shadow: var(--shadow-lg);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 1, 1);
+      }
+      /* Al salir, el icono crece un poco mientras se funde: se lee como entrar a la app. */
+      #splash.fuera .splash-marca svg {
+        transform: scale(1.12);
       }
       .s-fondo {
         fill: rgb(var(--hero-to));
@@ -91,30 +98,30 @@
       .s-t {
         transform-box: fill-box;
         transform-origin: center;
-        animation: s-pieza 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation: s-pieza 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
       .s-t1 {
         fill: rgb(var(--hero-fg));
-        animation-delay: 0.1s;
+        animation-delay: 0.25s;
       }
       .s-t2 {
         fill: rgb(var(--accent));
-        animation-delay: 0.17s;
+        animation-delay: 0.4s;
       }
       .s-t3 {
         fill: rgb(var(--accent));
-        animation-delay: 0.24s;
+        animation-delay: 0.55s;
       }
       .s-t4 {
         fill: rgb(var(--hero-fg) / 0.45);
-        animation-delay: 0.31s;
+        animation-delay: 0.7s;
       }
       .splash-nombre {
         margin-top: 18px;
         font: 600 20px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
         letter-spacing: -0.02em;
         color: rgb(var(--text));
-        animation: s-subir 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+        animation: s-subir 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
       }
       /* El acento lima: un trazo que barre debajo del nombre mientras carga. */
       .splash-linea {
@@ -125,7 +132,7 @@
         overflow: hidden;
         border-radius: 3px;
         background-color: rgb(var(--line));
-        animation: s-subir 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        animation: s-subir 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
       }
       .splash-linea::after {
         content: '';
@@ -134,7 +141,7 @@
         width: 45%;
         border-radius: 3px;
         background-color: rgb(var(--brand));
-        animation: s-barrido 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.42s infinite both;
+        animation: s-barrido 1.1s cubic-bezier(0.65, 0, 0.35, 1) 1s infinite both;
       }
       @keyframes s-entrar {
         from {
@@ -189,20 +196,23 @@
       </div>
     </div>
     <script>
-      // La quita la app tras su primer pintado (src/lib/arranque.ts). Si la app llega
-      // antes de que la marca termine de entrar, se deja ver un instante —350 ms en
-      // total como mucho— porque un destello de un cuadro se lee como un fallo.
+      // La quita la app tras su primer pintado (src/lib/arranque.ts), pero nunca antes
+      // de MINIMO: la app ya abre en menos de un segundo y la animación se cortaba a
+      // medias sin dejarse ver. 1,5 s es lo que tarda en armarse entera (icono, piezas,
+      // nombre y línea) más un instante para verla quieta; el dueño la quería visible
+      // sin que se haga larga. Con «Reducir movimiento» no hay animación que esperar.
       ;(function () {
         var splash = document.getElementById('splash')
         var desde = performance.now()
+        var MINIMO = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 350 : 1500
         window.__ocultarSplash = function () {
           window.__ocultarSplash = function () {}
-          var espera = Math.max(0, 350 - (performance.now() - desde))
+          var espera = Math.max(0, MINIMO - (performance.now() - desde))
           setTimeout(function () {
             splash.classList.add('fuera')
             setTimeout(function () {
               splash.remove()
-            }, 300)
+            }, 400)
           }, espera)
         }
       })()
