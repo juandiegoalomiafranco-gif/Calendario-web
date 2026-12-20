@@ -26,7 +26,15 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!--
+      `black-translucent` y no `default`: con `default`, instalada en el iPhone, iOS deja
+      la vista web una barra de estado más corta (~50 pt) y abajo queda una franja vacía
+      FUERA de la app, que ningún CSS puede pintar. Translúcida, la app ocupa la pantalla
+      entera; el precio es que iOS pinta la hora y la batería siempre en blanco, y por eso
+      va #barra-estado detrás de ellas (ver abajo). iOS lee esta etiqueta al instalar:
+      si se cambia, hay que volver a añadir la app a la pantalla de inicio.
+    -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="MyLife" />
     <title>MyLife</title>
     <script>
@@ -143,6 +151,27 @@
         background-color: rgb(var(--brand));
         animation: s-barrido 1.1s cubic-bezier(0.65, 0, 0.35, 1) 1s infinite both;
       }
+      /*
+       * Detrás de la hora y la batería. Con la barra translúcida iOS las pinta siempre en
+       * blanco: en el tema claro irían blanco sobre gris claro, así que van sobre grafito
+       * (el mismo de las tarjetas destacadas). En el oscuro la franja es del color del
+       * fondo y la app se ve como siempre. Mide lo que la zona segura de arriba: 0 en el
+       * computador y en Safari, así que solo existe con la app instalada. Va encima de
+       * todo, también de la pantalla de bienvenida, como la barra de estado misma.
+       */
+      #barra-estado {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: env(safe-area-inset-top);
+        z-index: 2147483001;
+        pointer-events: none;
+        background-color: rgb(var(--hero-to));
+      }
+      [data-theme='dark'] #barra-estado {
+        background-color: rgb(var(--bg));
+      }
       @keyframes s-entrar {
         from {
           opacity: 0;
@@ -217,6 +246,7 @@
         }
       })()
     </script>
+    <div id="barra-estado" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
