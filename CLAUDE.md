@@ -53,11 +53,20 @@ El teclado del celular es el otro caso raro: en iOS **no encoge el viewport**, a
 lo que quede abajo se va detrás del teclado. Lo mide `useKeyboardInset`
 (`src/hooks/useKeyboardInset.ts`) y lo usan `AppShell` y `Sheet` para apartarse.
 
-Y aun anclado a los bordes, instalada en algunos iPhone iOS descuenta dos veces la
-barra de estado y el viewport se queda ~50 pt corto: queda una franja vacía bajo la
-píldora. `src/lib/huecoInferiorIOS.ts` lo mide (solo iPhone instalado, en vertical) y
-estira `.app-shell` con `--hueco-ios-abajo`; en cualquier otro caso vale 0. Al final
-de Ajustes sale una línea con esas medidas para diagnosticarlo si volviera.
+La franja vacía que quedaba abajo, instalada en el iPhone, la causaba la barra de
+estado en estilo `default`: iOS dejaba la vista web ~50 pt más corta y el hueco quedaba
+**fuera** de la app, donde ningún CSS pinta. Por eso la barra de estado va en
+`black-translucent` (`index.html`) y la app ocupa la pantalla entera. iOS pinta entonces
+la hora y la batería siempre en blanco: `#barra-estado` (también en `index.html`) pone
+detrás una franja grafito en el tema claro y del color del fondo en el oscuro; mide la
+zona segura de arriba, así que fuera de la app instalada vale 0. **No vuelvas a
+`default`.** iOS lee esa etiqueta al instalar: si cambia, hay que volver a añadir la app
+a la pantalla de inicio.
+
+`src/lib/huecoInferiorIOS.ts` es un intento anterior (estira `.app-shell` si el
+viewport sale ~dos barras de estado corto); con la barra translúcida vale 0. Al final
+de Ajustes sale una línea con esas medidas: con la app bien instalada, «ventana» debe
+coincidir con «pantalla».
 
 ## Arranque
 

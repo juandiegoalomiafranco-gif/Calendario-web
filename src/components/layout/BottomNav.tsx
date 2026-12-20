@@ -36,7 +36,9 @@ function Pestana({ to, label, Icon, end }: NavItem) {
  * que el contenido pasa por detrás y se aprovecha el hueco que antes quedaba abajo.
  *
  * Detrás lleva un degradado del color de fondo: lo que pasa por debajo de la píldora
- * se desvanece en vez de cortarse en seco. No captura toques (`pointer-events-none`).
+ * se desvanece en vez de cortarse en seco. No llega a opaco a propósito: el contenido
+ * se sigue viendo, tenue, hasta el borde de la pantalla, y abajo no queda una franja
+ * lisa. No captura toques (`pointer-events-none`).
  *
  * Mientras el teclado está abierto se esconde: taparía el campo que se está llenando.
  */
@@ -50,7 +52,7 @@ export function BottomNav() {
       <nav
         aria-label="Secciones"
         className={cx(
-          'pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-bg via-bg/80 to-bg/0 pt-8 pb-[max(0.75rem,calc(env(safe-area-inset-bottom)-0.5rem))] lg:hidden',
+          'pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-bg/75 via-bg/55 to-bg/0 pt-8 pb-[max(0.75rem,calc(env(safe-area-inset-bottom)-0.5rem))] lg:hidden',
           teclado > 0 && 'hidden',
         )}
       >
