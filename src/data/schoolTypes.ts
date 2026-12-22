@@ -117,6 +117,9 @@ export type PersonalArea = 'casa' | 'familia' | 'salud' | 'compras' | 'papeleo' 
  * que el calendario, «Hoy» y Pendientes tengan un único origen de datos: lo que se
  * programa desde una clase aparece solo en todas partes.
  */
+/** Cómo va la ayuda de Claude. Lo escribe solo el servidor. */
+export type EstadoClaude = 'en_cola' | 'trabajando' | 'listo' | 'necesita_dato'
+
 export interface Task {
   id: string
   scope: TaskScope
@@ -131,6 +134,13 @@ export interface Task {
   urgency: Urgency
   kind: TaskKind
   done: boolean
+  /** Lo que se le explicó a Claude. Sin definir, no se le pidió ayuda; vacío, sin explicación. */
+  claudePedido?: string
+  /** Cuándo se le pidió: el servidor solo acepta un pedido más nuevo que el que tiene. */
+  claudePedidoEn?: string
+  claudeEstado?: EstadoClaude
+  /** HTML con las mismas etiquetas de las notas. Se pinta siempre saneado. */
+  claudeRespuesta?: string
 }
 
 /** Nombre anterior, mientras quede código que lo use. */

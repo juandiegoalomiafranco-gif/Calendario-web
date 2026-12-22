@@ -42,8 +42,9 @@ function reemplazarEtiqueta(el: Element, tag: string) {
 
 export function sanitizeHtml(html: string): string {
   if (typeof document === 'undefined') return html
-  const root = document.createElement('div')
-  root.innerHTML = html
+  // En un documento aparte e inerte: con `innerHTML` en este, un <img onerror> se
+  // ejecutaba antes de llegar a quitarlo, y aquí también entra texto que no escribió él.
+  const root = new DOMParser().parseFromString(html, 'text/html').body
 
   const walk = (node: Element) => {
     for (const child of Array.from(node.children)) {
