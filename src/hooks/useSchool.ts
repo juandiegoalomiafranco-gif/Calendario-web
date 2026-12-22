@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react'
 import type {
   ClassNote,
+  EstadoClaude,
   PersonalArea,
   PeriodDef,
   SchoolClass,
@@ -57,6 +58,10 @@ interface TaskRow {
   done: boolean | null
   scope: string | null
   area: string | null
+  claude_pedido: string | null
+  claude_pedido_en: string | null
+  claude_estado: string | null
+  claude_respuesta: string | null
 }
 
 const configStore = createSingleton<SchoolConfig, ConfigRow>({
@@ -124,6 +129,10 @@ const tasksStore = createCollection<SchoolTask, TaskRow>({
     // Lo anterior a los tipos de ítem queda como tarea.
     kind: (r.kind as TaskKind) ?? 'tarea',
     done: r.done ?? false,
+    claudePedido: r.claude_pedido ?? undefined,
+    claudePedidoEn: r.claude_pedido_en ?? undefined,
+    claudeEstado: (r.claude_estado as EstadoClaude | null) ?? undefined,
+    claudeRespuesta: r.claude_respuesta ?? undefined,
   }),
   itemToRow: (t, userId) => ({
     id: t.id,
@@ -137,6 +146,9 @@ const tasksStore = createCollection<SchoolTask, TaskRow>({
     urgency: t.urgency,
     kind: t.kind,
     done: t.done,
+    // El estado y la respuesta no se mandan: son del servidor.
+    claude_pedido: t.claudePedido ?? null,
+    claude_pedido_en: t.claudePedidoEn ?? null,
   }),
 })
 

@@ -133,6 +133,22 @@ que saber antes de tocar código:
   `no_permitido`, 200 en los demás errores lógicos. Cada código nuevo necesita su texto
   en `mensajeDeError` (`src/lib/google.ts`).
 
+## Ayuda de Claude en los pendientes
+
+Al crear o editar un pendiente se activa «¿Claude te ayuda?» y se le explica qué hacer. Lo
+resuelve una **tarea programada de la cuenta de Claude del dueño** («MyLife · Ayuda con
+pendientes», cada hora de 6:24 a 21:24 en Bogotá), no la app: no hay clave de API. Sus
+instrucciones viven en esa tarea, en <https://claude.ai/code/routines>.
+
+- La app escribe solo `claude_pedido` y `claude_pedido_en`. **Nunca** manda
+  `claude_estado` ni `claude_respuesta`: son del servidor (trigger `tasks_encolar_claude`).
+- Solo cuenta un pedido con `claude_pedido_en` más nuevo. Para volver a poner algo en cola
+  hay que cambiar esa fecha, aunque el texto sea el mismo.
+- La tarea usa `claude_tomar_pendientes()` y `claude_responder()`; la app no puede. Solo
+  toma pendientes de las cuentas de `google_permitidos`.
+- La respuesta es HTML que puede venir de correos o documentos: se pinta siempre con
+  `RichTextView`, que la sanea.
+
 ## Qué NO se toca sin que lo pida él
 
 - **La base de datos**: `supabase/migrations/`, los esquemas y los datos guardados.
