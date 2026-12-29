@@ -8,6 +8,7 @@ import {
   URGENCY_META,
   URGENCY_ORDER,
   type PersonalArea,
+  type Task,
   type TaskKind,
   type TaskScope,
   type Urgency,
@@ -19,6 +20,7 @@ import { cx } from '../../lib/cx'
 import { Button } from '../ui/Button'
 import { DateInput, Field, Select, TextArea, TextInput } from '../ui/Field'
 import { Sheet } from '../ui/Sheet'
+import { PedirAClaude, RespuestaDeClaude } from '../tasks/AyudaClaude'
 
 interface AddItemSheetProps {
   open: boolean
@@ -33,13 +35,15 @@ interface AddItemSheetProps {
   initialScope?: TaskScope
   /** Oculta el selector colegio/personal (cuando ya se sabe de dónde viene). */
   lockScope?: boolean
+  /** Pendiente que se edita; sin él, el formulario crea uno nuevo. */
+  task?: Task
 }
 
 /**
  * Formulario para programar algo: una tarea, examen, quiz o entrega de una clase,
  * o un pendiente personal de la casa. Lo que se guarda aquí aparece solo en
  * Pendientes, en Inicio y —si tiene fecha— en el Calendario, porque los dos tipos
- * comparten la misma tabla.
+ * comparten la misma tabla. Con `task` sirve para editar uno que ya existe.
  */
 export function AddItemSheet({
   open,
@@ -49,8 +53,9 @@ export function AddItemSheet({
   initialKind = 'tarea',
   initialScope,
   lockScope = false,
+  task,
 }: AddItemSheetProps) {
-  const { addTask } = useTasks()
+  const { addTask, updateTask } = useTasks()
   const { setup } = useSchoolSetup()
   const cls = classCode ? setup.classes[classCode] : undefined
 
@@ -68,10 +73,27 @@ export function AddItemSheet({
    * aparecía en su clase ni en el horario.
    */
   const [materia, setMateria] = useState(classCode ?? '')
+  const [conClaude, setConClaude] = useState(false)
+  const [pedido, setPedido] = useState('')
 
   // Al abrir para otra clase u otro día, el formulario arranca limpio.
   useEffect(() => {
     if (!open) return
+    if (task) {
+      setScope(task.scope)
+      setKind(task.kind)
+      setArea(task.area ?? 'casa')
+      setTitle(task.title)
+      setDetail(task.detail ?? '')
+      setDueDate(task.dueDate ?? '')
+      setUrgency(task.urgency)
+      setMateria(task.classCode ?? '')
+      setConClaude(task.claudePedido != null)
+      setPedido(task.claudePedido ?? '')
+      return
+    }
+    setConClaude(false)
+    setPedido('')
     setScope(defaultScope)
     setKind(initialKind)
     setArea('casa')
@@ -80,12 +102,26 @@ export function AddItemSheet({
     setDueDate(date ?? '')
     setUrgency(initialKind === 'examen' ? 'urgente' : 'normal')
     setMateria(classCode ?? '')
-  }, [open, date, initialKind, defaultScope, classCode])
+    // Solo el id: si la respuesta de Claude llega con el formulario abierto, el pendiente
+    // cambia, y volver a llenarlo borraría lo que se está escribiendo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, date, initialKind, defaultScope, classCode, task?.id])
 
-  function save() {
+  /** Lo de Claude que hay que guardar; nada si no cambió, para no ponerlo otra vez en cola. */
+  function cambioDeClaude(otraVersion: boolean): Partial<Task> {
+    const nuevo = conClaude ? pedido.trim() : undefined
+    if (!otraVersion && nuevo === task?.claudePedido) return {}
+    return {
+      claudePedido: nuevo,
+      claudePedidoEn: new Date().toISOString(),
+      claudeEstado: nuevo == null ? undefined : 'en_cola',
+    }
+  }
+
+  function save(otraVersion = false) {
     const clean = title.trim()
     if (!clean) return
-    addTask({
+    const datos = {
       scope,
       title: clean,
       detail: detail.trim() || undefined,
@@ -94,15 +130,20 @@ export function AddItemSheet({
       kind: scope === 'colegio' ? kind : 'tarea',
       classCode: scope === 'colegio' ? (classCode ?? (materia || undefined)) : undefined,
       area: scope === 'personal' ? area : undefined,
-    })
+      ...cambioDeClaude(otraVersion),
+    }
+    if (task) updateTask({ ...task, ...datos })
+    else addTask(datos)
     onClose()
   }
 
-  const titulo = cls
-    ? `Añadir a ${cls.name}`
-    : scope === 'personal'
-      ? 'Nuevo pendiente personal'
-      : 'Añadir pendiente'
+  const titulo = task
+    ? 'Editar pendiente'
+    : cls
+      ? `Añadir a ${cls.name}`
+      : scope === 'personal'
+        ? 'Nuevo pendiente personal'
+        : 'Añadir pendiente'
 
   return (
     <Sheet
@@ -111,11 +152,13 @@ export function AddItemSheet({
       title={titulo}
       subtitle={date ? formatFull(date) : undefined}
       footer={
-        <Button variant="primary" size="lg" className="w-full justify-center" onClick={save}>
+        <Button variant="primary" size="lg" className="w-full justify-center" onClick={() => save()}>
           Guardar
         </Button>
       }
     >
+      {task && <RespuestaDeClaude task={task} onOtraVersion={() => save(true)} />}
+
       {!lockScope && !classCode && (
         <Field label="¿De qué es?">
           <div className="grid grid-cols-2 gap-1.5">
@@ -223,7 +266,8 @@ export function AddItemSheet({
                 ? 'Examen de la unidad 3'
                 : 'Terminar el taller'
           }
-          autoFocus
+          // Al editar no: el teclado taparía la respuesta de Claude.
+          autoFocus={!task}
         />
       </Field>
 
@@ -239,6 +283,13 @@ export function AddItemSheet({
           }
         />
       </Field>
+
+      <PedirAClaude
+        activo={conClaude}
+        onActivo={setConClaude}
+        pedido={pedido}
+        onPedido={setPedido}
+      />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Fecha" hint="Con fecha aparece en el calendario.">
