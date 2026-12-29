@@ -2,7 +2,7 @@ import { createElement, lazy, useState, type ComponentType } from 'react'
 import { cuandoHayaCalma } from './lib/arranque'
 
 /*
- * Las pantallas que no son el Inicio van en trozos aparte.
+ * Las pantallas que no son Mi día ni el Inicio van en trozos aparte.
  *
  * Antes toda la app era un solo archivo de ~700 kB y el celular tenía que bajarlo y
  * leerlo entero para pintar el Inicio, aunque las otras diecinueve pantallas no se
@@ -94,7 +94,6 @@ function perezosa<P extends object>(
   return Pantalla
 }
 
-export const MiDia = perezosa(() => import('./pages/MiDia'), 'MiDia')
 export const Memoria = perezosa(() => import('./pages/Memoria'), 'Memoria')
 export const Colegio = perezosa(() => import('./pages/Colegio'), 'Colegio')
 export const Pendientes = perezosa(() => import('./pages/Pendientes'), 'Pendientes')

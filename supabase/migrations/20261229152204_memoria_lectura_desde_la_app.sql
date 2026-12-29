@@ -1,6 +1,3 @@
--- SIN APLICAR todavía: espera el visto bueno de Juan Diego. Al aplicarla, renombrar el
--- archivo con la versión con la que quede registrada.
---
 -- MyLife — leer la memoria desde la app, sin abrir el esquema `memoria`.
 --
 -- El esquema sigue privado: no se expone en la API, no cambian sus permisos, sus

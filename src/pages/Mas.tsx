@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import {
   ChevronRight,
+  LayoutGrid,
   Notebook,
   Settings,
-  Sun,
   Wallet,
   Waypoints,
   type LucideIcon,
@@ -20,7 +20,7 @@ interface HubLink {
 }
 
 const LINKS: HubLink[] = [
-  { to: '/mi-dia', Icon: Sun, label: 'Mi día', caption: 'Planea el día y llena los huecos', tone: 'bg-cat-soft-amber text-cat-amber' },
+  { to: '/', Icon: LayoutGrid, label: 'Inicio', caption: 'Resumen: colegio, lo próximo y finanzas', tone: 'bg-cat-soft-amber text-cat-amber' },
   { to: '/memoria', Icon: Waypoints, label: 'Memoria', caption: 'Tus notas y cómo se conectan', tone: 'bg-cat-soft-fuchsia text-cat-fuchsia' },
   { to: '/clases', Icon: Notebook, label: 'Clases', caption: 'Próximas clases, tareas y exámenes', tone: 'bg-cat-soft-blue text-cat-blue' },
   { to: '/finanzas', Icon: Wallet, label: 'Finanzas', caption: 'Cuentas, gastos y ahorro', tone: 'bg-cat-soft-green text-cat-green' },

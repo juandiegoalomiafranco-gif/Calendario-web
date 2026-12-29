@@ -1,7 +1,0 @@
-{
-  "git": {
-    "deploymentEnabled": {
-      "claude/fervent-turing-vnp0cs": false
-    }
-  }
-}

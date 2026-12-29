@@ -3,8 +3,9 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell'
 import { ScrollToTop } from './components/ScrollToTop'
 import { CodeGate } from './components/CodeGate'
-// El Inicio va en el archivo principal: es lo que se abre casi siempre y tiene que
-// pintarse sin esperar a nada más. El resto de pantallas se baja aparte (ver pantallas.ts).
+// Mi día (celular) y el Inicio (computador) van en el archivo principal: son lo que se
+// abre casi siempre y tienen que pintarse sin esperar a nada más. El resto de pantallas se baja aparte (ver pantallas.ts).
+import { MiDia } from './pages/MiDia'
 import { Today } from './pages/Today'
 import {
   BodyProgress,
@@ -20,7 +21,6 @@ import {
   Mas,
   Materias,
   Memoria,
-  MiDia,
   NotaDetalle,
   Pendientes,
   Progress,

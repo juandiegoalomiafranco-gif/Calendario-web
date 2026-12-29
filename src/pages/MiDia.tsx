@@ -4,6 +4,7 @@ import { ArrowRight, Plus } from 'lucide-react'
 import { Agenda } from '../components/midia/Agenda'
 import { CasillaHecho } from '../components/midia/CasillaHecho'
 import { PlanSheet, type Borrador } from '../components/midia/PlanSheet'
+import { MAS_ITEM } from '../components/layout/navItems'
 import { WeekStrip } from '../components/inicio/WeekStrip'
 import { Button } from '../components/ui/Button'
 import { TASK_KIND_META, URGENCY_META, URGENCY_ORDER, type Task } from '../data/schoolTypes'
@@ -147,10 +148,24 @@ export function MiDia() {
             Hoy
           </button>
         )}
-        <Button variant="primary" size="lg" onClick={() => nuevo()}>
+        {/* En otro día sale también «Hoy»: en el celular el texto ya no cabe con el título. */}
+        <Button
+          variant="primary"
+          size="lg"
+          aria-label="Añadir al día"
+          className={cx(!esHoy && 'max-lg:w-12 max-lg:justify-center max-lg:px-0')}
+          onClick={() => nuevo()}
+        >
           <Plus size={17} aria-hidden />
-          Añadir
+          <span className={cx(!esHoy && 'max-lg:hidden')}>Añadir</span>
         </Button>
+        <Link
+          to={MAS_ITEM.to}
+          aria-label={MAS_ITEM.label}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-content lg:hidden"
+        >
+          <MAS_ITEM.Icon size={19} aria-hidden />
+        </Link>
       </header>
 
       <WeekStrip

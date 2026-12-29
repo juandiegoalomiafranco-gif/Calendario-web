@@ -1,6 +1,3 @@
--- SIN APLICAR todavía: espera el visto bueno de Juan Diego. Al aplicarla, renombrar el
--- archivo con la versión con la que quede registrada.
---
 -- MyLife — Mi día: lo que Juan Diego decide hacer en un día concreto, con hora o sin
 -- ella. Las clases y los eventos NO se copian aquí: salen de sus propias tablas y la
 -- pantalla los junta.

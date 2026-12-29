@@ -46,7 +46,9 @@ armazón — **nunca** `fixed` ella misma: como el armazón no se mueve, la barr
 se mueve con el rebote de iOS ni al abrirse el teclado (y se esconde mientras el
 teclado está arriba). Detrás lleva un degradado del color de fondo para que lo que pasa
 por debajo se desvanezca. El contenido deja abajo el hueco de la barra. Lleva
-cuatro pestañas y el «+» de añadir en el centro; «Más» está en la cabecera del Inicio.
+cuatro pestañas (Mi día, Colegio, Pendientes, Calendario) y el «+» de añadir en el
+centro. En el celular la app abre en Mi día (`main.tsx`); «Más» está en la cabecera de Mi
+día y del Inicio, y es por donde se llega al Inicio, a Memoria y a lo demás.
 Consecuencia práctica: **el scroll no está en `window` ni en `body`**, así que
 cualquier cosa que toque scroll tiene que ir contra `#app-scroll` (`SCROLL_AREA_ID` en
 `src/components/ScrollToTop.tsx`).
@@ -79,7 +81,7 @@ La app tiene que abrir en menos de un segundo, también con mala señal:
   por detrás. Si la nube rechaza la sesión, vuelve la pantalla del código. Nunca
   esperar a la red antes del primer pintado.
 - **Pantallas perezosas**: se registran en `src/pantallas.ts`, no se importan directo
-  en `App.tsx`. Solo Inicio va en el paquete principal; el resto se precarga tras el
+  en `App.tsx`. Solo Inicio y Mi día van en el paquete principal; el resto se precarga tras el
   primer pintado.
 - **Trabajo de arranque**: lo que no hace falta para pintar (bajada de tablas,
   Realtime, Google, siembras, service worker) va por `trasPrimerPintado` o
