@@ -94,6 +94,8 @@ function perezosa<P extends object>(
   return Pantalla
 }
 
+export const MiDia = perezosa(() => import('./pages/MiDia'), 'MiDia')
+export const Memoria = perezosa(() => import('./pages/Memoria'), 'Memoria')
 export const Colegio = perezosa(() => import('./pages/Colegio'), 'Colegio')
 export const Pendientes = perezosa(() => import('./pages/Pendientes'), 'Pendientes')
 export const Calendario = perezosa(() => import('./pages/Calendario'), 'Calendario')

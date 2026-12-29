@@ -19,6 +19,8 @@ import {
   GymNotes,
   Mas,
   Materias,
+  Memoria,
+  MiDia,
   NotaDetalle,
   Pendientes,
   Progress,
@@ -40,6 +42,8 @@ export default function App() {
         <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Today />} />
+            <Route path="/mi-dia" element={<MiDia />} />
+            <Route path="/memoria" element={<Memoria />} />
             <Route path="/colegio" element={<Colegio />} />
             <Route path="/colegio/clase/:code" element={<ClassDetail />} />
             <Route path="/colegio/clase/:code/nota/:id" element={<NotaDetalle />} />

@@ -3,7 +3,9 @@ import {
   ChevronRight,
   Notebook,
   Settings,
+  Sun,
   Wallet,
+  Waypoints,
   type LucideIcon,
 } from 'lucide-react'
 import { PageHeader } from '../components/layout/PageHeader'
@@ -18,6 +20,8 @@ interface HubLink {
 }
 
 const LINKS: HubLink[] = [
+  { to: '/mi-dia', Icon: Sun, label: 'Mi día', caption: 'Planea el día y llena los huecos', tone: 'bg-cat-soft-amber text-cat-amber' },
+  { to: '/memoria', Icon: Waypoints, label: 'Memoria', caption: 'Tus notas y cómo se conectan', tone: 'bg-cat-soft-fuchsia text-cat-fuchsia' },
   { to: '/clases', Icon: Notebook, label: 'Clases', caption: 'Próximas clases, tareas y exámenes', tone: 'bg-cat-soft-blue text-cat-blue' },
   { to: '/finanzas', Icon: Wallet, label: 'Finanzas', caption: 'Cuentas, gastos y ahorro', tone: 'bg-cat-soft-green text-cat-green' },
   { to: '/ajustes', Icon: Settings, label: 'Ajustes', caption: 'Cuenta, código y avisos', tone: 'bg-cat-soft-slate text-cat-slate' },

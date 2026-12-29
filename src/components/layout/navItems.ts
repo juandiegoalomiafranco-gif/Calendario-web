@@ -6,7 +6,9 @@ import {
   Menu,
   Notebook,
   Settings,
+  Sun,
   Wallet,
+  Waypoints,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -21,11 +23,13 @@ export interface NavItem {
 /** Destinos del rail de escritorio, en orden. */
 export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Inicio', Icon: LayoutGrid, end: true },
+  { to: '/mi-dia', label: 'Mi día', Icon: Sun },
   { to: '/colegio', label: 'Colegio', Icon: GraduationCap },
   { to: '/clases', label: 'Clases', Icon: Notebook },
   { to: '/pendientes', label: 'Pendientes', Icon: ListChecks },
   { to: '/calendario', label: 'Calendario', Icon: CalendarDays },
   { to: '/finanzas', label: 'Finanzas', Icon: Wallet },
+  { to: '/memoria', label: 'Memoria', Icon: Waypoints },
 ]
 
 /** Pie del rail: ajustes. */

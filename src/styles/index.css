@@ -171,6 +171,67 @@ body {
   padding: 0 2px;
 }
 
+/* Notas de la memoria: vienen de Obsidian y traen cosas que las de clase no tienen. */
+.prose-memoria {
+  overflow-wrap: anywhere;
+}
+.prose-memoria :where(.enlace) {
+  display: inline;
+  min-height: 0;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--brand-strong));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.prose-memoria :where(.enlace-ausente) {
+  color: rgb(var(--text-muted));
+}
+.prose-memoria :where(hr) {
+  margin: 1.1em 0;
+  border-color: rgb(var(--line));
+}
+.prose-memoria :where(blockquote) {
+  margin: 0 0 0.8em;
+  padding: 0.75em 1em;
+  border-radius: 14px;
+  background-color: rgb(var(--surface-2));
+}
+.prose-memoria :where(code, pre) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+  border-radius: 6px;
+  background-color: rgb(var(--surface-2));
+}
+.prose-memoria :where(code) {
+  padding: 1px 5px;
+}
+.prose-memoria :where(pre) {
+  margin: 0 0 0.8em;
+  padding: 0.8em 1em;
+  white-space: pre-wrap;
+}
+.prose-memoria :where(.tabla) {
+  margin: 0 0 0.8em;
+  overflow-x: auto;
+}
+.prose-memoria :where(table) {
+  font-size: 0.88em;
+}
+.prose-memoria :where(th, td) {
+  min-width: 6em;
+  padding: 0.4em 0.9em 0.4em 0;
+  border-bottom: 1px solid rgb(var(--line));
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+.prose-memoria :where(li.casilla) {
+  list-style: none;
+  margin-left: -1.2em;
+}
+
 /* Texto guía del editor cuando la nota está vacía */
 .prose-nota[contenteditable]:empty::before,
 .prose-nota[contenteditable] > p:only-child:empty::before {

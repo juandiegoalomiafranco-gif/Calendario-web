@@ -88,6 +88,15 @@
   --cat-indigo: 79 82 221;
   --cat-slate: 108 116 132;
 
+  /*
+   * Áreas de la memoria. Cuatro colores que se ven todos a la vez en el mapa, elegidos
+   * para distinguirse también con daltonismo; por eso no vale cualquier `--cat-*`.
+   */
+  --area-colegio: 32 128 230;
+  --area-personal: 22 150 87;
+  --area-trabajo: 214 108 34;
+  --area-compartido: 176 62 186;
+
   /* Fondos pastel de las categorías (tarjetas tipo "My Tasks") */
   --cat-violet-soft: 240 237 254;
   --cat-blue-soft: 230 240 253;
@@ -161,6 +170,11 @@
   --cat-fuchsia: 216 130 224;
   --cat-indigo: 137 140 249;
   --cat-slate: 154 162 178;
+
+  --area-colegio: 61 143 240;
+  --area-personal: 31 165 101;
+  --area-trabajo: 224 122 48;
+  --area-compartido: 194 90 204;
 
   --cat-violet-soft: 40 34 66;
   --cat-blue-soft: 24 40 62;

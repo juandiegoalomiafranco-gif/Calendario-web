@@ -22,7 +22,10 @@ import { TopBar } from './TopBar'
  * Pantallas que ya muestran el horario o los pendientes por sí mismas: ahí el panel
  * de contexto sobraría y sólo quitaría espacio.
  */
-const WITHOUT_CONTEXT = ['/', '/calendario', '/colegio', '/clases', '/pendientes', '/materias']
+const WITHOUT_CONTEXT = ['/', '/calendario', '/colegio', '/clases', '/pendientes', '/materias', '/mi-dia', '/memoria']
+
+/** Pantallas que llenan todo el hueco, sin márgenes ni scroll: un mapa se mueve por dentro. */
+const PANTALLA_ENTERA = ['/memoria']
 
 // Al cargar el módulo, antes del primer pintado: así el armazón ya nace del alto
 // correcto y la barra de abajo no da un salto al corregirse.
@@ -34,6 +37,7 @@ const CAMPOS = 'input, textarea, select, [contenteditable="true"]'
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const showContext = !WITHOUT_CONTEXT.includes(pathname)
+  const entera = PANTALLA_ENTERA.includes(pathname)
   const teclado = useKeyboardInset()
 
   /*
@@ -79,17 +83,20 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div
             // Mientras el teclado está arriba, el contenido crece por debajo para que
             // haya sitio real al que desplazarse. Sin esto no hay a dónde subir.
-            style={teclado ? { paddingBottom: teclado + 24 } : undefined}
+            style={teclado && !entera ? { paddingBottom: teclado + 24 } : undefined}
             className={cx(
+              entera && 'h-full',
               // Abajo deja sitio a la barra flotante (68 px + su margen + la zona segura)
               // para que lo último de la página no quede escondido detrás.
-              'mx-auto w-full max-w-2xl px-4 pb-[calc(env(safe-area-inset-bottom)+6.5rem)] pt-[calc(env(safe-area-inset-top)+1rem)]',
-              'sm:px-6 lg:max-w-[1600px] lg:px-8 lg:pb-12 lg:pt-7',
+              !entera &&
+                'mx-auto w-full max-w-2xl px-4 pb-[calc(env(safe-area-inset-bottom)+6.5rem)] pt-[calc(env(safe-area-inset-top)+1rem)]',
+              !entera && 'sm:px-6 lg:max-w-[1600px] lg:px-8 lg:pb-12 lg:pt-7',
               showContext && 'xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start xl:gap-7',
             )}
           >
-            <main className="min-w-0">
-              <SyncBanner />
+            <main className={cx('min-w-0', entera && 'flex h-full flex-col')}>
+              {/* A pantalla entera el aviso taparía el buscador, y ahí no se guarda nada. */}
+              {!entera && <SyncBanner />}
               {children}
             </main>
 
