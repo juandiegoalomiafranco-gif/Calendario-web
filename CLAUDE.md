@@ -22,9 +22,11 @@ Desarrollo: `npm install && npm run dev`. Antes de dar algo por bueno:
 
 | Carpeta | Qué hay |
 |---|---|
-| `src/pages/` | Una pantalla por ruta (20 rutas, ver `src/App.tsx`) |
+| `src/pages/` | Una pantalla por ruta (22 rutas, ver `src/App.tsx`) |
 | `src/components/layout/` | El armazón: `AppShell`, `BottomNav` (móvil), `IconRail` (escritorio), `TopBar` |
 | `src/components/inicio/` | El Inicio: tira de días, tarjeta del colegio, horario del día, resúmenes |
+| `src/components/midia/` | Mi día: agenda con los huecos libres y la hoja para añadir |
+| `src/components/memoria/` | El mapa de la memoria: lienzo (canvas + `d3-force`), panel de la nota y su Markdown |
 | `src/components/ui/` | Piezas compartidas: `Sheet`, `Button`, `Card`, `Field`, `RichText`… |
 | `src/hooks/` | Un hook por dominio (`useSchool`, `useFinance`, `useTrainingLog`…) |
 | `src/lib/` | Supabase, sincronización, fechas, ciclo del colegio, texto enriquecido |
@@ -44,7 +46,9 @@ armazón — **nunca** `fixed` ella misma: como el armazón no se mueve, la barr
 se mueve con el rebote de iOS ni al abrirse el teclado (y se esconde mientras el
 teclado está arriba). Detrás lleva un degradado del color de fondo para que lo que pasa
 por debajo se desvanezca. El contenido deja abajo el hueco de la barra. Lleva
-cuatro pestañas y el «+» de añadir en el centro; «Más» está en la cabecera del Inicio.
+cuatro pestañas (Mi día, Colegio, Pendientes, Calendario) y el «+» de añadir en el
+centro. En el celular la app abre en Mi día (`main.tsx`); «Más» está en la cabecera de Mi
+día y del Inicio, y es por donde se llega al Inicio, a Memoria y a lo demás.
 Consecuencia práctica: **el scroll no está en `window` ni en `body`**, así que
 cualquier cosa que toque scroll tiene que ir contra `#app-scroll` (`SCROLL_AREA_ID` en
 `src/components/ScrollToTop.tsx`).
@@ -77,7 +81,7 @@ La app tiene que abrir en menos de un segundo, también con mala señal:
   por detrás. Si la nube rechaza la sesión, vuelve la pantalla del código. Nunca
   esperar a la red antes del primer pintado.
 - **Pantallas perezosas**: se registran en `src/pantallas.ts`, no se importan directo
-  en `App.tsx`. Solo Inicio va en el paquete principal; el resto se precarga tras el
+  en `App.tsx`. Solo Inicio y Mi día van en el paquete principal; el resto se precarga tras el
   primer pintado.
 - **Trabajo de arranque**: lo que no hace falta para pintar (bajada de tablas,
   Realtime, Google, siembras, service worker) va por `trasPrimerPintado` o
@@ -106,6 +110,16 @@ La app tiene que abrir en menos de un segundo, también con mala señal:
   `text-body`, `text-caption`, `text-micro`) y pesos medios; `font-extrabold` casi no
   se usa: con todo en negrita la pantalla se veía saturada.
 - Zonas táctiles de 44 px en el celular, también en `@media (pointer: coarse)`.
+
+## Memoria (el mapa de notas)
+
+- Las notas viven en el esquema `memoria`, que es del conector `memoria-mcp`. La app
+  **solo lee**, y nunca toca ese esquema ni sus permisos: pasa por tres funciones de
+  `public` (`memoria_grafo`, `memoria_nota`, `memoria_buscar`), `security definer`, que
+  comprueban `google_permitidos`. Tener sesión no basta: cualquier código crea una cuenta.
+- Las notas están **solo en la memoria del navegador**, nunca en `localStorage`.
+- Este repositorio es público: ni títulos ni contenido real de notas en código o pruebas.
+- `/memoria` ocupa la pantalla entera sin scroll (`PANTALLA_ENTERA` en `AppShell`).
 
 ## Google Calendar
 

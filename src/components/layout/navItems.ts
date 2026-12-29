@@ -6,7 +6,9 @@ import {
   Menu,
   Notebook,
   Settings,
+  Sun,
   Wallet,
+  Waypoints,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -21,11 +23,13 @@ export interface NavItem {
 /** Destinos del rail de escritorio, en orden. */
 export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Inicio', Icon: LayoutGrid, end: true },
+  { to: '/mi-dia', label: 'Mi día', Icon: Sun },
   { to: '/colegio', label: 'Colegio', Icon: GraduationCap },
   { to: '/clases', label: 'Clases', Icon: Notebook },
   { to: '/pendientes', label: 'Pendientes', Icon: ListChecks },
   { to: '/calendario', label: 'Calendario', Icon: CalendarDays },
   { to: '/finanzas', label: 'Finanzas', Icon: Wallet },
+  { to: '/memoria', label: 'Memoria', Icon: Waypoints },
 ]
 
 /** Pie del rail: ajustes. */
@@ -33,16 +37,17 @@ export const NAV_FOOTER: NavItem[] = [{ to: '/ajustes', label: 'Ajustes', Icon: 
 
 /**
  * Las cuatro pestañas de la barra inferior en móvil; en medio va el botón «+» para
- * añadir rápido. «Más» vive en el icono de la cabecera del Inicio.
+ * añadir rápido. «Más» vive en la cabecera de Mi día y del Inicio, y desde ahí se llega
+ * al Inicio, que cedió su pestaña a Mi día (lo pidió el dueño).
  */
 export const MOBILE_ITEMS: NavItem[] = [
-  { to: '/', label: 'Inicio', Icon: LayoutGrid, end: true },
+  { to: '/mi-dia', label: 'Mi día', Icon: Sun },
   { to: '/colegio', label: 'Colegio', Icon: GraduationCap },
   { to: '/pendientes', label: 'Pendientes', Icon: ListChecks },
   { to: '/calendario', label: 'Calendario', Icon: CalendarDays },
 ]
 
-/** Acceso a todas las secciones desde la cabecera del Inicio en el celular. */
+/** Acceso a todas las secciones desde la cabecera de Mi día y del Inicio en el celular. */
 export const MAS_ITEM: NavItem = { to: '/mas', label: 'Más secciones', Icon: Menu }
 
 /**

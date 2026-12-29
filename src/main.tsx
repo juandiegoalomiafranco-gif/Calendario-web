@@ -18,6 +18,13 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') void refrescarSuscripcionPush()
 })
 
+// En el celular la app abre en su primera pestaña, Mi día. Solo al arrancar sin ruta: así
+// un aviso que lleva a otra pantalla la respeta, y el Inicio se sigue abriendo desde «Más».
+// 1024 px es el `lg` de Tailwind: a partir de ahí hay rail, con el Inicio de primero.
+if (/^#?\/?$/.test(window.location.hash) && !window.matchMedia('(min-width: 1024px)').matches) {
+  window.history.replaceState(null, '', '#/mi-dia')
+}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <HashRouter>
