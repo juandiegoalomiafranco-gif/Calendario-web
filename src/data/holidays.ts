@@ -1,5 +1,5 @@
 /**
- * Festivos de Colombia del año escolar 2026-2027 (agosto → julio).
+ * Festivos de Colombia: segundo semestre de 2026 y 2027 completo.
  *
  * Importan por dos motivos: en festivo el gimnasio cierra (ver applyHolidays en
  * plan.ts) y, sobre todo, **el ciclo del colegio no avanza** (ver lib/cycle.ts).
@@ -27,8 +27,17 @@ export const HOLIDAYS: Record<string, string> = {
   '2027-05-10': 'Ascensión del Señor',
   '2027-05-31': 'Corpus Christi',
   '2027-06-07': 'Sagrado Corazón',
-  '2027-06-28': 'San Pedro y San Pablo',
+  '2027-07-05': 'San Pedro y San Pablo',
+  // Festivo nuevo (Ley 2578 de 2026): 9 de julio, trasladado al lunes.
+  '2027-07-12': 'Virgen de Chiquinquirá',
   '2027-07-20': 'Día de la Independencia',
+  '2027-08-07': 'Batalla de Boyacá',
+  '2027-08-16': 'Asunción de la Virgen',
+  '2027-10-18': 'Día de la Raza',
+  '2027-11-01': 'Todos los Santos',
+  '2027-11-15': 'Independencia de Cartagena',
+  '2027-12-08': 'Inmaculada Concepción',
+  '2027-12-25': 'Navidad',
 }
 
 export function holidayName(date: string): string | undefined {
