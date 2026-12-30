@@ -5,7 +5,7 @@ import { cycleInfoFor } from '../lib/cycle'
 import { classesOnly, resolveDay, type ResolvedSlot } from '../lib/school'
 import { useSchoolConfig, useSchoolSetup, useTasks } from '../hooks/useSchool'
 import { TASK_KIND_META, type TaskKind } from '../data/schoolTypes'
-import { addDays, formatFull, relativeDay, todayIso } from '../lib/dates'
+import { addDays, daysBetween, formatFull, formatShort, relativeDay, todayIso } from '../lib/dates'
 import { cx } from '../lib/cx'
 import { PageHeader } from '../components/layout/PageHeader'
 import { Card } from '../components/ui/Card'
@@ -59,6 +59,25 @@ export function Clases() {
     return out
   }, [range, today, config, setup])
 
+  /**
+   * Días seguidos sin clase por la misma razón, en un solo bloque: en vacaciones salían
+   * siete tarjetas iguales diciendo lo mismo.
+   */
+  const bloques = useMemo(() => {
+    const out: (DayBlock & { hasta: string })[] = []
+    for (const day of days) {
+      const previo = out[out.length - 1]
+      const libre = day.classes.length === 0
+      if (libre && previo && previo.classes.length === 0) {
+        previo.hasta = day.date
+        const motivos = new Set((previo.noSchool ?? '').split(', ').filter(Boolean))
+        if (day.noSchool) motivos.add(day.noSchool)
+        previo.noSchool = [...motivos].join(', ') || undefined
+      } else out.push({ ...day, hasta: day.date })
+    }
+    return out
+  }, [days])
+
   /** Pendientes sin terminar de una materia con fecha en ese día o antes. */
   const itemsFor = (classCode: string, date: string) =>
     tasks.filter((t) => t.classCode === classCode && !t.done && t.dueDate === date)
@@ -75,7 +94,11 @@ export function Clases() {
               value={range}
               onChange={setRange}
               ariaLabel="Cuántos días mostrar"
+              repartido
             />
+          </>
+        }
+        principal={
             <Link
               to="/materias"
               className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-[13px] font-semibold text-content transition-colors hover:bg-surface-2"
@@ -83,20 +106,23 @@ export function Clases() {
               <Settings2 size={15} aria-hidden />
               Materias
             </Link>
-          </>
         }
       />
 
       <div className="flex flex-col gap-4">
-        {days.map((day) => (
+        {bloques.map((day) => (
           <Card key={day.date} padding="none" className="overflow-hidden">
             <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold capitalize text-content">
-                  {formatFull(day.date)}
+                <p className="text-section text-content first-letter:uppercase">
+                  {day.hasta > day.date
+                    ? `${formatShort(day.date)} a ${formatShort(day.hasta)}`
+                    : formatFull(day.date)}
                 </p>
-                <p className="text-xs text-content-muted">
-                  {day.date === today ? 'Hoy' : relativeDay(day.date)}
+                <p className="text-xs text-content-muted first-letter:uppercase">
+                  {day.hasta > day.date
+                    ? `${daysBetween(day.date, day.hasta) + 1} días sin clase`
+                    : day.date === today ? 'Hoy' : relativeDay(day.date)}
                   {day.cycleDay ? ` · Día ${day.cycleDay} del ciclo` : ''}
                 </p>
               </div>

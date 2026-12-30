@@ -97,6 +97,15 @@
   --area-trabajo: 214 108 34;
   --area-compartido: 176 62 186;
 
+  /*
+   * Fases del sueño: una sola familia, de más clara a más profunda, y el despierto
+   * aparte en naranja. Siempre van con su nombre al lado: el color solo no basta.
+   */
+  --sueno-despierto: 214 108 34;
+  --sueno-rem: 172 158 250;
+  --sueno-ligero: 124 104 240;
+  --sueno-profundo: 74 56 190;
+
   /* Fondos pastel de las categorías (tarjetas tipo "My Tasks") */
   --cat-violet-soft: 240 237 254;
   --cat-blue-soft: 230 240 253;
@@ -175,6 +184,11 @@
   --area-personal: 31 165 101;
   --area-trabajo: 224 122 48;
   --area-compartido: 194 90 204;
+
+  --sueno-despierto: 244 152 88;
+  --sueno-rem: 200 190 255;
+  --sueno-ligero: 146 128 250;
+  --sueno-profundo: 98 78 222;
 
   --cat-violet-soft: 40 34 66;
   --cat-blue-soft: 24 40 62;

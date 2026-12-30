@@ -27,6 +27,7 @@ Desarrollo: `npm install && npm run dev`. Antes de dar algo por bueno:
 | `src/components/inicio/` | El Inicio: tira de días, tarjeta del colegio, horario del día, resúmenes |
 | `src/components/midia/` | Mi día: agenda con los huecos libres y la hoja para añadir |
 | `src/components/memoria/` | El mapa de la memoria: lienzo (canvas + `d3-force`), panel de la nota y su Markdown |
+| `src/components/salud/` | Panel de salud (`<PanelSalud datos={…}/>`): no sabe de dónde salen los datos, solo pide `DatosSalud` (`tipos.ts`). Se ve con datos inventados en `/#/salud-muestra`, que no está en ningún menú |
 | `src/components/ui/` | Piezas compartidas: `Sheet`, `Button`, `Card`, `Field`, `RichText`… |
 | `src/hooks/` | Un hook por dominio (`useSchool`, `useFinance`, `useTrainingLog`…) |
 | `src/lib/` | Supabase, sincronización, fechas, ciclo del colegio, texto enriquecido |
@@ -67,8 +68,9 @@ zona segura de arriba, así que fuera de la app instalada vale 0. **No vuelvas a
 `default`.** iOS lee esa etiqueta al instalar: si cambia, hay que volver a añadir la app
 a la pantalla de inicio.
 
-`src/lib/huecoInferiorIOS.ts` es un intento anterior (estira `.app-shell` si el
-viewport sale ~dos barras de estado corto); con la barra translúcida vale 0. Al final
+Aun así, a veces iOS entrega el viewport corto en **una** barra de estado (873 pt de 932
+en el iPhone del dueño). `src/lib/huecoInferiorIOS.ts` lo detecta y estira `.app-shell`,
+el documento y las hojas con `--hueco-ios-abajo`; con el viewport sano vale 0. Al final
 de Ajustes sale una línea con esas medidas: con la app bien instalada, «ventana» debe
 coincidir con «pantalla».
 

@@ -117,6 +117,11 @@ export const Progress = perezosa(() => import('./pages/Progress'), 'Progress', '
 export const Week = perezosa(() => import('./pages/Week'), 'Week', 'oculta')
 export const DayDetail = perezosa(() => import('./pages/DayDetail'), 'DayDetail', 'oculta')
 
+// La vitrina de Salud se baja solo si se abre: no tiene datos que sincronizar.
+export const SaludMuestra = lazy(() =>
+  import('./pages/SaludMuestra').then((m) => ({ default: m.SaludMuestra })),
+)
+
 /** Baja las pantallas de las pestañas y luego, con otra pausa, las de los módulos ocultos. */
 export function precargarPantallas(): void {
   void Promise.all(visibles.map((p) => p())).then(() =>

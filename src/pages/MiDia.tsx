@@ -20,6 +20,7 @@ import {
   dayNumber,
   esFechaIso,
   formatMonthYear,
+  formatShort,
   hora12,
   nowMinutes,
   relativeDay,
@@ -134,8 +135,12 @@ export function MiDia() {
     <div className="flex flex-col gap-5 lg:gap-6">
       <header className="flex items-center gap-3 lg:items-end">
         <div className="min-w-0 flex-1">
-          <p className="text-caption font-medium text-content-muted lg:text-sm">
-            {mayuscula(weekdayLong(dia))} {dayNumber(dia)} · {formatMonthYear(dia)}
+          <p className="truncate text-caption font-medium text-content-muted lg:text-sm">
+            {/* En el celular va corta: con el mes y el año se partía en dos líneas. */}
+            <span className="lg:hidden">{mayuscula(weekdayLong(dia))}, {formatShort(dia)}</span>
+            <span className="hidden lg:inline">
+              {mayuscula(weekdayLong(dia))} {dayNumber(dia)} · {formatMonthYear(dia)}
+            </span>
           </p>
           <h1 className="truncate text-title text-content lg:text-[32px] lg:leading-[38px]">{titulo}</h1>
         </div>
@@ -201,18 +206,25 @@ export function MiDia() {
             )}
           </div>
           <div className="flex items-end justify-between gap-4 text-caption">
-            <span>
-              <b className="tabular text-lg font-semibold">{hechas}</b>
-              <span className="text-hero-fg/65"> de {items.length} hechas</span>
-            </span>
+            {items.length > 0 ? (
+              <span>
+                <b className="tabular text-lg font-semibold">{hechas}</b>
+                <span className="text-hero-fg/65"> de {items.length} hechas</span>
+              </span>
+            ) : (
+              <span className="text-hero-fg/65">Sin nada planeado</span>
+            )}
             <span className="text-hero-fg/65">{duracion(libre)} libres</span>
           </div>
-          <div className="-mt-2 h-1.5 overflow-hidden rounded-full bg-hero-fg/15" aria-hidden>
-            <div
-              className="h-full rounded-full bg-brand transition-[width] duration-300"
-              style={{ width: items.length ? `${(hechas / items.length) * 100}%` : 0 }}
-            />
-          </div>
+          {/* Sin plan no hay avance que medir: una barra vacía con «0 de 0» parecía un error. */}
+          {items.length > 0 && (
+            <div className="-mt-2 h-1.5 overflow-hidden rounded-full bg-hero-fg/15" aria-hidden>
+              <div
+                className="h-full rounded-full bg-brand transition-[width] duration-300"
+                style={{ width: `${(hechas / items.length) * 100}%` }}
+              />
+            </div>
+          )}
         </section>
 
         <section aria-label="Horario del día" className="flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-span-2 lg:row-start-1">
@@ -276,7 +288,7 @@ export function MiDia() {
           <section className="flex flex-col gap-2 rounded-3xl border border-line bg-surface p-5">
             <div className="mb-1 flex items-baseline justify-between gap-3">
               <h2 className="text-section text-content">Por planear</h2>
-              <Link to="/pendientes" className="text-caption font-semibold text-content-muted hover:text-content">
+              <Link to="/pendientes" className="-my-3 inline-flex min-h-11 items-center text-caption font-semibold text-content-muted hover:text-content">
                 Ver todos
               </Link>
             </div>

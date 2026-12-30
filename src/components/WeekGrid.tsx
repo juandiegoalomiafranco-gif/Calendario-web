@@ -22,7 +22,7 @@ export function WeekGrid({ days, todayIso }: WeekGridProps) {
             key={day.date}
             to={`/dia/${day.date}`}
             className={cx(
-              'flex items-center gap-3 rounded-3xl border bg-surface p-3 shadow-card transition-shadow hover:shadow-lg',
+              'flex items-center gap-3 rounded-3xl border bg-surface p-3 shadow-sm transition-colors hover:bg-surface-2 active:bg-surface-2',
               isToday ? 'border-primary' : 'border-line',
             )}
           >
@@ -33,7 +33,7 @@ export function WeekGrid({ days, todayIso }: WeekGridProps) {
               )}
             >
               <span className="text-[10px] uppercase leading-none">{day.weekday.slice(0, 3)}</span>
-              <span className="text-base font-extrabold tabular leading-tight">
+              <span className="text-base font-semibold tabular leading-tight">
                 {day.date.slice(8, 10)}
               </span>
             </div>

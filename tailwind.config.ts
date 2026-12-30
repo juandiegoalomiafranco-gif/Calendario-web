@@ -71,6 +71,12 @@ export default {
         ok: { DEFAULT: token('ok'), soft: token('ok-soft') },
         warn: { DEFAULT: token('warn'), soft: token('warn-soft') },
         danger: { DEFAULT: token('danger'), soft: token('danger-soft') },
+        sueno: {
+          despierto: token('sueno-despierto'),
+          rem: token('sueno-rem'),
+          ligero: token('sueno-ligero'),
+          profundo: token('sueno-profundo'),
+        },
         cat,
         'cat-soft': catSoft,
       },

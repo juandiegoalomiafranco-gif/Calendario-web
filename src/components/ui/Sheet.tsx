@@ -48,7 +48,9 @@ export function Sheet({ open, onClose, title, subtitle, children, footer, classN
   return (
     <div
       className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
-      style={teclado ? { paddingBottom: teclado } : undefined}
+      // Sin teclado, hasta el borde real de la pantalla: el mismo fallo de iOS que corrige
+      // el armazón dejaba una banda vacía debajo de la hoja (ver huecoInferiorIOS.ts).
+      style={teclado ? { paddingBottom: teclado } : { bottom: 'calc(-1 * var(--hueco-ios-abajo, 0px))' }}
     >
       <button
         type="button"

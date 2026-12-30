@@ -26,6 +26,16 @@ body {
   overflow: hidden;
 }
 
+/*
+ * Con el fallo de iOS que corrige src/lib/huecoInferiorIOS.ts, la ventana mide una barra
+ * de estado menos que la pantalla. No basta con estirar el armazón: si el documento no
+ * llega también hasta abajo, iOS no pinta ahí. Vale 0 en cualquier otro caso, y no hace
+ * la página arrastrable porque solo recupera lo que la pantalla ya tiene.
+ */
+html {
+  height: calc(100% + var(--hueco-ios-abajo, 0px));
+}
+
 html {
   /* Igual a --bg para que el rebote de scroll de iOS nunca destelle */
   background-color: rgb(var(--bg));

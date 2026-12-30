@@ -61,13 +61,13 @@ export function Colegio() {
       <PageHeader
         eyebrow={formatFull(iso)}
         title="Colegio"
-        actions={
+        principal={
           <Link
             to="/materias"
             className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-[13px] font-semibold text-content transition-colors hover:bg-surface-2"
           >
             <Settings2 size={15} aria-hidden />
-            Materias y horario
+            Materias
           </Link>
         }
       />
@@ -167,6 +167,7 @@ export function Colegio() {
                 value={String(selectedDay)}
                 onChange={(v) => setSelectedDay(Number(v))}
                 ariaLabel="Día del ciclo"
+                repartido
               />
             </div>
           </div>
@@ -185,7 +186,7 @@ export function Colegio() {
                       key={slot.period}
                       className="flex items-center gap-3 bg-surface-2/60 px-4 py-2 text-xs text-content-muted"
                     >
-                      <span className="w-24 shrink-0 tabular">
+                      <span className="w-[4.75rem] shrink-0 tabular">
                         {slot.start}–{slot.end}
                       </span>
                       {slot.period}
@@ -209,7 +210,7 @@ export function Colegio() {
                       }
                       className="flex min-w-0 flex-1 items-center gap-3"
                     >
-                      <span className="w-24 shrink-0 text-xs tabular text-content-muted">
+                      <span className="w-[4.75rem] shrink-0 text-xs tabular text-content-muted">
                         {slot.start}–{slot.end}
                       </span>
                       <span className={cx('h-9 w-1 shrink-0 rounded-full', slot.color.dot)} />

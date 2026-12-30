@@ -38,7 +38,7 @@ export function Mas() {
           <Link
             key={l.to}
             to={l.to}
-            className="flex items-center gap-3 rounded-3xl border border-line bg-surface p-4 shadow-card transition-shadow hover:shadow-lg"
+            className="flex items-center gap-3 rounded-3xl border border-line bg-surface p-4 shadow-sm transition-colors hover:bg-surface-2 active:bg-surface-2"
           >
             <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${l.tone}`}>
               <l.Icon size={19} strokeWidth={2} aria-hidden />
@@ -52,7 +52,7 @@ export function Mas() {
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-line bg-surface p-4 shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-line bg-surface p-4 shadow-sm">
         <p className="text-sm font-semibold text-content">Tema</p>
         <ThemeToggle />
       </div>

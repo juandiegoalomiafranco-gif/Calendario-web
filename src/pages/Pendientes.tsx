@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ListChecks, PartyPopper, Plus, Trash2 } from 'lucide-react'
+import { ListChecks, PartyPopper, Plus } from 'lucide-react'
 import { useSchoolSetup, useTasks } from '../hooks/useSchool'
 import {
   PERSONAL_AREA_META,
@@ -111,6 +111,12 @@ export function Pendientes() {
       <PageHeader
         eyebrow={overdue > 0 ? `${overdue} vencidos` : 'Todo bajo control'}
         title="Pendientes"
+        principal={
+          <Button variant="primary" onClick={() => setAdding(true)}>
+            <Plus size={16} aria-hidden />
+            Añadir
+          </Button>
+        }
         actions={
           <>
             <SegmentedControl
@@ -118,31 +124,29 @@ export function Pendientes() {
               value={scope}
               onChange={setScope}
               ariaLabel="Colegio o personal"
+              repartido
             />
             <SegmentedControl
               options={FILTERS}
               value={filter}
               onChange={setFilter}
               ariaLabel="Filtrar pendientes"
+              repartido
             />
-            <Button variant="primary" size="sm" onClick={() => setAdding(true)}>
-              <Plus size={15} aria-hidden />
-              Añadir
-            </Button>
           </>
         }
       />
 
       {/* Resumen: tipos en Colegio, áreas en Personal */}
       {scope !== 'personal' ? (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-4 gap-2 sm:gap-3">
           {TASK_KIND_ORDER.map((k) => {
             const meta = TASK_KIND_META[k]
             return (
-              <Card key={k} className="flex items-center gap-3">
+              <Card key={k} padding="none" className="flex flex-col items-center gap-2 px-1 py-3 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-left">
                 <span
                   className={cx(
-                    'grid h-10 w-10 shrink-0 place-items-center rounded-xl',
+                    'grid h-8 w-8 shrink-0 place-items-center rounded-xl sm:h-10 sm:w-10',
                     meta.color.soft,
                   )}
                 >
@@ -159,14 +163,14 @@ export function Pendientes() {
           })}
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-4 gap-2 sm:gap-3">
           {PERSONAL_AREA_ORDER.slice(0, 4).map((a) => {
             const meta = PERSONAL_AREA_META[a]
             return (
-              <Card key={a} className="flex items-center gap-3">
+              <Card key={a} padding="none" className="flex flex-col items-center gap-2 px-1 py-3 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-left">
                 <span
                   className={cx(
-                    'grid h-10 w-10 shrink-0 place-items-center rounded-xl',
+                    'grid h-8 w-8 shrink-0 place-items-center rounded-xl sm:h-10 sm:w-10',
                     meta.color.soft,
                   )}
                 >
@@ -193,7 +197,7 @@ export function Pendientes() {
             aria-pressed={areaFilter === ''}
             className={cx(
               'h-8 shrink-0 rounded-full px-3 text-[13px] font-semibold transition-colors',
-              areaFilter === '' ? 'bg-primary text-primary-on' : 'bg-surface-2 text-content-muted',
+              areaFilter === '' ? 'bg-primary text-primary-on' : 'border border-line bg-surface text-content-muted',
             )}
           >
             Todas
@@ -206,7 +210,7 @@ export function Pendientes() {
               aria-pressed={areaFilter === a}
               className={cx(
                 'h-8 shrink-0 rounded-full px-3 text-[13px] font-semibold transition-colors',
-                areaFilter === a ? 'bg-primary text-primary-on' : 'bg-surface-2 text-content-muted',
+                areaFilter === a ? 'bg-primary text-primary-on' : 'border border-line bg-surface text-content-muted',
               )}
             >
               {PERSONAL_AREA_META[a].label}
@@ -224,7 +228,7 @@ export function Pendientes() {
             aria-pressed={classFilter === ''}
             className={cx(
               'h-8 shrink-0 rounded-full px-3 text-[13px] font-semibold transition-colors',
-              classFilter === '' ? 'bg-primary text-primary-on' : 'bg-surface-2 text-content-muted',
+              classFilter === '' ? 'bg-primary text-primary-on' : 'border border-line bg-surface text-content-muted',
             )}
           >
             Todas
@@ -239,7 +243,7 @@ export function Pendientes() {
                 'h-8 shrink-0 rounded-full px-3 text-[13px] font-semibold transition-colors',
                 classFilter === c.code
                   ? 'bg-primary text-primary-on'
-                  : 'bg-surface-2 text-content-muted',
+                  : 'border border-line bg-surface text-content-muted',
               )}
             >
               {c.name}
@@ -266,19 +270,7 @@ export function Pendientes() {
       ) : (
         <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2 xl:grid-cols-3">
           {shown.map((t) => (
-            <div key={t.id} className="flex items-start gap-2">
-              <div className="min-w-0 flex-1">
-                <TaskItem task={t} onToggle={toggleTask} />
-              </div>
-              <button
-                type="button"
-                onClick={() => removeTask(t.id)}
-                aria-label={`Eliminar ${t.title}`}
-                className="mt-3 shrink-0 text-content-subtle transition-colors hover:text-danger"
-              >
-                <Trash2 size={15} aria-hidden />
-              </button>
-            </div>
+            <TaskItem key={t.id} task={t} onToggle={toggleTask} onRemove={removeTask} />
           ))}
         </div>
       )}

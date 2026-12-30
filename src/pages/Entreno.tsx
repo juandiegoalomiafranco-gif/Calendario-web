@@ -63,7 +63,7 @@ function AccessCard({ to, Icon, label, caption, tone }: Access) {
   return (
     <Link
       to={to}
-      className="flex items-center gap-3 rounded-3xl border border-line bg-surface p-4 shadow-card transition-shadow hover:shadow-lg"
+      className="flex items-center gap-3 rounded-3xl border border-line bg-surface p-4 shadow-sm transition-colors hover:bg-surface-2 active:bg-surface-2"
     >
       <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${tone}`}>
         <Icon size={19} strokeWidth={2} aria-hidden />
@@ -109,7 +109,7 @@ export function Entreno() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-3 max-xl:[&>*:last-child]:col-span-2">
         <StatCard
           label="Racha"
           value={String(streaks.current)}

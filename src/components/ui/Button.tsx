@@ -29,7 +29,7 @@ export function Button({ variant = 'secondary', size = 'md', className, ...rest 
   return (
     <button
       className={cx(
-        'inline-flex shrink-0 items-center rounded-full font-semibold transition-colors duration-150',
+        'inline-flex shrink-0 items-center justify-center rounded-full font-semibold transition-colors duration-150',
         'disabled:pointer-events-none disabled:opacity-40 active:scale-[0.97]',
         VARIANT[variant],
         SIZE[size],
