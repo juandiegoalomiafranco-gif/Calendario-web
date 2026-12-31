@@ -7,11 +7,16 @@ import {
   type CalendarEvent,
   type EventType,
 } from '../../hooks/useCalendarEvents'
-import { formatFull } from '../../lib/dates'
+import { avisar } from '../../lib/aviso'
+import { todayIso } from '../../lib/dates'
+import { diasDelPlan, paraCuando } from '../../lib/diasRapidos'
 import { useGoogle } from '../../hooks/useGoogle'
 import { cx } from '../../lib/cx'
+import { CampoTitulo } from '../anadir/CampoTitulo'
+import { ElegirDia } from '../anadir/ElegirDia'
+import { ElegirHora } from '../anadir/ElegirHora'
 import { Button } from '../ui/Button'
-import { DateInput, Field, TextArea, TextInput } from '../ui/Field'
+import { Field, GrupoCampo, TextArea, TextInput } from '../ui/Field'
 import { Sheet } from '../ui/Sheet'
 
 interface EventSheetProps {
@@ -53,8 +58,9 @@ export function EventSheet({ open, onClose, date, event }: EventSheetProps) {
     setImportant(event?.important ?? false)
   }, [open, event, date])
 
+  const clean = title.trim()
+
   function save() {
-    const clean = title.trim()
     if (!clean) return
     const payload = {
       date: when,
@@ -72,6 +78,7 @@ export function EventSheet({ open, onClose, date, event }: EventSheetProps) {
     // Se parte del evento original para no perder de dónde viene (source) ni sus enlaces.
     if (isEdit && event) updateEvent({ ...event, ...payload })
     else addEvent(payload)
+    avisar(isEdit ? 'Cambios guardados' : `Guardado en el Calendario, ${paraCuando(when, todayIso())}`)
     onClose()
   }
 
@@ -87,7 +94,7 @@ export function EventSheet({ open, onClose, date, event }: EventSheetProps) {
       open={open}
       onClose={onClose}
       title={isEdit ? 'Editar evento' : 'Nuevo evento'}
-      subtitle={formatFull(when)}
+      protegida={!isEdit && clean !== ''}
       footer={
         <div className="flex gap-2">
           {isEdit && event && (
@@ -96,6 +103,7 @@ export function EventSheet({ open, onClose, date, event }: EventSheetProps) {
               size="lg"
               onClick={() => {
                 removeEvent(event.id)
+                avisar('Evento borrado')
                 onClose()
               }}
             >
@@ -103,22 +111,32 @@ export function EventSheet({ open, onClose, date, event }: EventSheetProps) {
               Borrar
             </Button>
           )}
-          <Button variant="primary" size="lg" className="flex-1 justify-center" onClick={save}>
+          <Button
+            variant="primary"
+            size="lg"
+            className="flex-1 justify-center"
+            disabled={!clean}
+            onClick={save}
+          >
             Guardar
           </Button>
         </div>
       }
     >
-      <Field label="¿Qué es?">
-        <TextInput
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Cita con el ortodoncista"
-          autoFocus
-        />
-      </Field>
+      <CampoTitulo
+        // Al editar no se abre el teclado: casi siempre se entra a mirar o a cambiar la hora.
+        autoFocus={!isEdit}
+        value={title}
+        onChange={setTitle}
+        onEnter={save}
+        placeholder="Cita con el ortodoncista"
+      />
 
-      <Field label="Tipo de evento">
+      <ElegirDia valor={when} onChange={setWhen} dias={diasDelPlan(todayIso())} />
+
+      <ElegirHora valor={time} onChange={setTime} fin={endTime} onFin={setEndTime} />
+
+      <GrupoCampo label="Tipo de evento">
         <div className="grid grid-cols-3 gap-1.5">
           {EVENT_TYPE_ORDER.map((t) => {
             const meta = EVENT_TYPE_META[t]
@@ -126,6 +144,7 @@ export function EventSheet({ open, onClose, date, event }: EventSheetProps) {
               <button
                 key={t}
                 type="button"
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => setType(t)}
                 aria-pressed={type === t}
                 className={cx(
@@ -139,34 +158,15 @@ export function EventSheet({ open, onClose, date, event }: EventSheetProps) {
             )
           })}
         </div>
+      </GrupoCampo>
+
+      <Field label="Lugar (opcional)">
+        <TextInput
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          placeholder="Consultorio, casa de…"
+        />
       </Field>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Field label="Fecha">
-          <DateInput value={when} onChange={(e) => setWhen(e.target.value)} />
-        </Field>
-        <Field label="Hora (opcional)">
-          <TextInput type="time" value={time} onChange={(e) => setTime(e.target.value)} />
-        </Field>
-      </div>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Field label="Termina (opcional)">
-          <TextInput
-            type="time"
-            value={endTime}
-            onChange={(e) => setEndTime(e.target.value)}
-            disabled={!time}
-          />
-        </Field>
-        <Field label="Lugar (opcional)">
-          <TextInput
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            placeholder="Consultorio, casa de…"
-          />
-        </Field>
-      </div>
 
       <Field label="Notas (opcional)">
         <TextArea

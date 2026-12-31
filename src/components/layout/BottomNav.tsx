@@ -69,6 +69,7 @@ export function BottomNav() {
           teclado > 0 && 'hidden',
         )}
       >
+        {/* Si cambia este alto, cambia también el margen del aviso de guardado (ui/Aviso.tsx). */}
         <div className="mx-auto flex h-[66px] max-w-md items-center px-1 pt-1">
           {primeras.map((item) => (
             <Pestana key={item.to} {...item} />

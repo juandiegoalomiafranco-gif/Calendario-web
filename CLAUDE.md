@@ -28,6 +28,7 @@ Desarrollo: `npm install && npm run dev`. Antes de dar algo por bueno:
 | `src/components/midia/` | Mi día: agenda con los huecos libres y la hoja para añadir |
 | `src/components/memoria/` | El mapa de la memoria: lienzo (canvas + `d3-force`), panel de la nota y su Markdown |
 | `src/components/salud/` | Panel de salud (`<PanelSalud datos={…}/>`): no sabe de dónde salen los datos, solo pide `DatosSalud` (`tipos.ts`). Se ve con datos inventados en `/#/salud-muestra`, que no está en ningún menú |
+| `src/components/anadir/` | Piezas de los formularios de añadir (título, día, hora, duración, importancia), compartidas por el «+» (`QuickAddSheet`) y por las hojas de cada pantalla |
 | `src/components/ui/` | Piezas compartidas: `Sheet`, `Button`, `Card`, `Field`, `RichText`… |
 | `src/hooks/` | Un hook por dominio (`useSchool`, `useFinance`, `useTrainingLog`…) |
 | `src/lib/` | Supabase, sincronización, fechas, ciclo del colegio, texto enriquecido |
@@ -58,6 +59,9 @@ cualquier cosa que toque scroll tiene que ir contra `#app-scroll` (`SCROLL_AREA_
 El teclado del celular es el otro caso raro: en iOS **no encoge el viewport**, así que
 lo que quede abajo se va detrás del teclado. Lo mide `useKeyboardInset`
 (`src/hooks/useKeyboardInset.ts`) y lo usan `AppShell` y `Sheet` para apartarse.
+Un grupo de botones dentro de un formulario va en `GrupoCampo`, no en `Field`: `Field` es un
+`<label>` y tocar su rótulo elegía la primera opción. Al guardar se confirma con `avisar()`
+(`src/lib/aviso.ts`).
 
 La franja vacía que quedaba abajo, instalada en el iPhone, la causaba la barra de
 estado en estilo `default`: iOS dejaba la vista web ~50 pt más corta y el hueco quedaba
