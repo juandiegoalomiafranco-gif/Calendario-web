@@ -148,8 +148,11 @@ function desdeHoy(e: { date: string }, hoy: string): string {
   return e.date < hoy ? hoy : e.date
 }
 
-/** «Lo próximo»: el examen más cercano y el próximo evento, con su cuenta atrás. */
-export function LoProximo() {
+/**
+ * «Lo próximo»: el examen más cercano y el próximo evento, con su cuenta atrás. Con
+ * `despuesDe` se salta lo de ese día, que en Mi día ya sale en la lista de arriba.
+ */
+export function LoProximo({ despuesDe }: { despuesDe?: string }) {
   const hoy = todayIso()
   const { tasks } = useTasks()
   const { setup } = useSchoolSetup()
@@ -157,9 +160,10 @@ export function LoProximo() {
 
   const examen = tasks
     .filter((t) => !t.done && (t.kind === 'examen' || t.kind === 'quiz') && !!t.dueDate && t.dueDate >= hoy)
+    .filter((t) => !despuesDe || t.dueDate! > despuesDe)
     .sort((a, b) => (a.dueDate ?? '').localeCompare(b.dueDate ?? ''))[0]
   const evento = events
-    .filter((e) => ultimoDia(e) >= hoy)
+    .filter((e) => ultimoDia(e) >= hoy && (!despuesDe || e.date > despuesDe))
     .sort((a, b) => desdeHoy(a, hoy).localeCompare(desdeHoy(b, hoy)) || (a.time ?? '').localeCompare(b.time ?? ''))[0]
 
   const filas = [

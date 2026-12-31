@@ -1,3 +1,4 @@
+import type { Task } from '../data/schoolTypes'
 import type { CalendarEvent } from '../hooks/useCalendarEvents'
 import type { DayPlanItem } from '../hooks/useDayPlan'
 import { toMinutes } from './dates'
@@ -93,4 +94,16 @@ export function armarDia({ fecha, clases, eventos, items, ahora }: Entrada): Blo
 /** Dónde cabe algo de esa duración, para proponer la hora. */
 export function primerHueco(bloques: Bloque[], minutos: number): number | undefined {
   return bloques.find((b) => b.tipo === 'libre' && b.hasta - b.desde >= minutos)?.desde
+}
+
+/** Cómo se llama lo que ocupa ese rato; los huecos no tienen nombre. */
+export function nombreDe(b: Bloque | undefined): string | undefined {
+  if (!b || b.tipo === 'libre') return undefined
+  if (b.tipo === 'colegio') return 'Colegio'
+  return b.tipo === 'evento' ? b.evento.title : b.item.title
+}
+
+/** ¿Este pendiente toca ese día? Lo vencido se arrastra a hoy hasta que se haga. */
+export function tocaEseDia(t: Task, dia: string, hoy: string): boolean {
+  return t.dueDate === dia || (dia === hoy && !!t.dueDate && t.dueDate < hoy && !t.done)
 }

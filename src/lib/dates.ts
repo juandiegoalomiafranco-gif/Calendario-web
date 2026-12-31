@@ -220,6 +220,20 @@ export function hora12(hhmm: string): string {
   return `${h12}:${String(m || 0).padStart(2, '0')} ${sufijo}`
 }
 
+/** "la 1:05 pm", "las 9:40 am": para decir «sales a la 1:05» y «hasta las 9:40». */
+export function conArticulo(hora: string): string {
+  return `${hora.startsWith('1:') ? 'la' : 'las'} ${hora}`
+}
+
+/** Desde esta hora (Colombia) el día se da por terminado y toca preparar el siguiente. */
+export const HORA_NOCHE = 20 * 60
+
+export function saludo(min: number): string {
+  if (min >= HORA_NOCHE) return 'Buenas noches'
+  if (min >= 12 * 60) return 'Buenas tardes'
+  return 'Buenos días'
+}
+
 /** ¿Es una fecha `YYYY-MM-DD` válida? Para no fiarse de lo que venga en la URL. */
 export function esFechaIso(v: string | null | undefined): v is string {
   return !!v && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`))

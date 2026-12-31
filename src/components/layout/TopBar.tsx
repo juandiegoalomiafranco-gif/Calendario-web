@@ -6,18 +6,18 @@ import { cx } from '../../lib/cx'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import { SyncIndicator } from '../SyncIndicator'
 
-/** Logotipo de MyLife: el mismo mosaico del icono de la app. */
+/** Logotipo de MyLife: el icono de la app tal cual, para que no se queden distintos. */
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cx('flex items-center gap-2', className)}>
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-primary">
-        <span className="grid grid-cols-2 gap-[3px]">
-          <span className="h-[6px] w-[6px] rounded-[2px] bg-primary-on" />
-          <span className="h-[6px] w-[6px] rounded-[2px] bg-brand" />
-          <span className="h-[6px] w-[6px] rounded-[2px] bg-brand" />
-          <span className="h-[6px] w-[6px] rounded-[2px] bg-primary-on/45" />
-        </span>
-      </span>
+      <img
+        src="/icon.svg?v=2"
+        alt=""
+        width={32}
+        height={32}
+        // En el tema oscuro el grafito del icono se pierde con el fondo: el aro lo separa.
+        className="h-8 w-8 shrink-0 rounded-[9px] dark:ring-1 dark:ring-line-strong"
+      />
       <span className="text-[17px] font-extrabold leading-none tracking-tight text-content">
         MyLife
       </span>

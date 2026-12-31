@@ -25,7 +25,7 @@ Desarrollo: `npm install && npm run dev`. Antes de dar algo por bueno:
 | `src/pages/` | Una pantalla por ruta (22 rutas, ver `src/App.tsx`) |
 | `src/components/layout/` | El armazón: `AppShell`, `BottomNav` (móvil), `IconRail` (escritorio), `TopBar` |
 | `src/components/inicio/` | El Inicio: tira de días, tarjeta del colegio, horario del día, resúmenes |
-| `src/components/midia/` | Mi día: agenda con los huecos libres y la hoja para añadir |
+| `src/components/midia/` | Mi día: el Hero (`HeroDia`: día del ciclo, clase de ahora y la que sigue), la lista «Para hoy» (`ParaHoy`: plan, pendientes y eventos juntos), los ratos libres y, solo en el computador, la agenda |
 | `src/components/memoria/` | El mapa de la memoria: lienzo (canvas + `d3-force`), panel de la nota y su Markdown |
 | `src/components/salud/` | Panel de salud (`<PanelSalud datos={…}/>`): no sabe de dónde salen los datos, solo pide `DatosSalud` (`tipos.ts`). Se ve con datos inventados en `/#/salud-muestra`, que no está en ningún menú |
 | `src/components/anadir/` | Piezas de los formularios de añadir (título, día, hora, duración, importancia), compartidas por el «+» (`QuickAddSheet`) y por las hojas de cada pantalla |

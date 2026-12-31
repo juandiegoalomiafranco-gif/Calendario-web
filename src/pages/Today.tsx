@@ -13,7 +13,9 @@ import {
   esFechaIso,
   formatMonthYear,
   hora12,
+  HORA_NOCHE,
   nowMinutes,
+  saludo,
   todayIso,
   weekdayLong,
 } from '../lib/dates'
@@ -23,16 +25,7 @@ import { ColegioCard } from '../components/inicio/ColegioCard'
 import { DaySchedule, DayScheduleSheet } from '../components/inicio/DaySchedule'
 import { FinanzasResumen, LoProximo, ParaElDia } from '../components/inicio/ResumenInicio'
 
-/** Desde esta hora (Colombia) el Inicio pasa a «fin del día» y muestra lo de mañana. */
-const HORA_NOCHE = 20 * 60
-
 const mayuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
-
-function saludo(min: number): string {
-  if (min >= HORA_NOCHE) return 'Buenas noches'
-  if (min >= 12 * 60) return 'Buenas tardes'
-  return 'Buenos días'
-}
 
 /**
  * Inicio: arriba la tira de días (tocar un día cambia toda la pantalla a ese día) y la
