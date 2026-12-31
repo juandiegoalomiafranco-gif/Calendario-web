@@ -129,6 +129,8 @@
   --shadow-sm: 0 1px 2px rgb(16 18 22 / 0.04);
   --shadow-card: 0 1px 2px rgb(16 18 22 / 0.04), 0 12px 32px -14px rgb(16 18 22 / 0.16);
   --shadow-lg: 0 2px 4px rgb(16 18 22 / 0.04), 0 24px 56px -18px rgb(16 18 22 / 0.22);
+  /* Hacia arriba: la barra de abajo se separa del contenido que pasa por detrás. */
+  --shadow-barra: 0 -10px 30px -16px rgb(16 18 22 / 0.18);
 
   color-scheme: light;
 }
@@ -218,6 +220,7 @@
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-card: 0 2px 18px -6px rgb(0 0 0 / 0.6);
   --shadow-lg: 0 10px 44px -12px rgb(0 0 0 / 0.7);
+  --shadow-barra: 0 -10px 30px -14px rgb(0 0 0 / 0.7);
 
   color-scheme: dark;
 }

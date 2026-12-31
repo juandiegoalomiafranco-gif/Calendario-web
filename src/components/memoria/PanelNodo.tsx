@@ -44,8 +44,8 @@ export function PanelNodo({ nodo, grafo, enfocado, onCerrar, onIr, onEnfocar, re
       aria-label={nodo.titulo}
       className={cx(
         'absolute z-20 flex flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-lg',
-        'inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5.75rem)] transition-[height] duration-300 ease-out',
-        grande ? 'h-[calc(100%-env(safe-area-inset-top)-env(safe-area-inset-bottom)-6.75rem)]' : 'h-[42%]',
+        'inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5rem)] transition-[height] duration-300 ease-out',
+        grande ? 'h-[calc(100%-env(safe-area-inset-top)-env(safe-area-inset-bottom)-6rem)]' : 'h-[42%]',
         'lg:inset-y-4 lg:left-auto lg:right-4 lg:h-auto lg:w-[400px]',
       )}
     >

@@ -103,6 +103,7 @@ export default {
         sm: 'var(--shadow-sm)',
         card: 'var(--shadow-card)',
         lg: 'var(--shadow-lg)',
+        barra: 'var(--shadow-barra)',
       },
       transitionTimingFunction: {
         out: 'cubic-bezier(0.16, 1, 0.3, 1)',

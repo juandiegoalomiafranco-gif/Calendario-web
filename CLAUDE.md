@@ -41,12 +41,13 @@ Desarrollo: `npm install && npm run dev`. Antes de dar algo por bueno:
 `.app-shell` ocupa **exactamente** la pantalla: va anclado a los cuatro bordes con
 `position: fixed; inset: 0` (instalada en el iPhone, `100%`/`dvh` se quedaban cortos y
 dejaban una franja vacía abajo). Es una columna: barra superior (escritorio) y **el
-contenido con el scroll dentro** (`#app-scroll`). La barra de abajo del celular es una
-píldora que **flota sobre el contenido** con `position: absolute` dentro del
-armazón — **nunca** `fixed` ella misma: como el armazón no se mueve, la barra tampoco
-se mueve con el rebote de iOS ni al abrirse el teclado (y se esconde mientras el
-teclado está arriba). Detrás lleva un degradado del color de fondo para que lo que pasa
-por debajo se desvanezca. El contenido deja abajo el hueco de la barra. Lleva
+contenido con el scroll dentro** (`#app-scroll`). La barra de abajo del celular va
+**anclada al borde** con `position: absolute` dentro del armazón — **nunca** `fixed` ella
+misma: como el armazón no se mueve, la barra tampoco se mueve con el rebote de iOS ni al
+abrirse el teclado (y se esconde mientras el teclado está arriba). Su fondo baja hasta el
+borde físico y por dentro deja sitio al indicador de inicio: antes era una píldora
+flotante y el aire de debajo se veía como un hueco vacío; no la vuelvas a despegar. El
+contenido deja abajo el hueco de la barra. Lleva
 cuatro pestañas (Mi día, Colegio, Pendientes, Calendario) y el «+» de añadir en el
 centro. En el celular la app abre en Mi día (`main.tsx`); «Más» está en la cabecera de Mi
 día y del Inicio, y es por donde se llega al Inicio, a Memoria y a lo demás.
