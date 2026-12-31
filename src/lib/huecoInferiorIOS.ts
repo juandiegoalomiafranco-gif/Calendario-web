@@ -22,6 +22,10 @@
  * `default`; lo que los distingue es la zona segura de arriba: si es mayor que cero, la
  * app ya ocupa ese sitio y todo lo que falte falta por abajo.
  *
+ * Desde iOS 26 lo primero que lo arregla es CSS: el documento mide la pantalla entera
+ * desde el principio (`min-height` de `html` en index.css) y iOS entrega la ventana
+ * completa. Esto queda de respaldo por si aun así llega corta.
+ *
  * En cualquier otro caso —Safari sin instalar, teclado abierto, horizontal, iPad,
  * Android, escritorio— la variable queda en 0 y no cambia nada. Por eso es seguro
  * aunque Apple arregle el fallo: el día que deje de pasar, esto deja de actuar solo.
@@ -95,6 +99,10 @@ export function corregirHuecoInferiorIOS() {
   window.addEventListener('load', aplicar)
   window.addEventListener('orientationchange', aplicar)
   window.addEventListener('pageshow', aplicar)
+  // iOS puede pasar de la ventana corta a la completa sin avisar con `resize`. Si la
+  // corrección se quedara puesta, la barra bajaría 59 pt y se saldría de la pantalla.
+  window.visualViewport?.addEventListener('resize', aplicar)
+  for (const ms of [100, 500, 1500]) window.setTimeout(aplicar, ms)
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') aplicar()
   })

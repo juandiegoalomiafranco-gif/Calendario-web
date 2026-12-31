@@ -36,6 +36,19 @@ html {
   height: calc(100% + var(--hueco-ios-abajo, 0px));
 }
 
+/*
+ * La causa de fondo: en iOS 26, instalada y con la barra translúcida, iOS da la ventana
+ * sin contar la barra de estado (873 pt de 932) mientras el documento sea más bajo que la
+ * pantalla. Si el documento ya mide la pantalla entera desde la primera hoja de estilos,
+ * no hay nada que corregir después con JS. El tope de `100lvh` evita pasarse —y que la
+ * página se pueda arrastrar— donde la ventana ya viene completa o no hay zona segura.
+ */
+@media (display-mode: standalone) {
+  html {
+    min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px)));
+  }
+}
+
 html {
   /* Igual a --bg para que el rebote de scroll de iOS nunca destelle */
   background-color: rgb(var(--bg));
