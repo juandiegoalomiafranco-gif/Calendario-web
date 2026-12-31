@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#16181d"/>
-  <rect x="30" y="30" width="30" height="30" rx="9" fill="#ffffff"/>
-  <rect x="68" y="30" width="30" height="30" rx="9" fill="#6d8a74"/>
-  <rect x="30" y="68" width="30" height="30" rx="9" fill="#6d8a74"/>
-  <rect x="68" y="68" width="30" height="30" rx="9" fill="#ffffff" opacity="0.45"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9f99d" />
+      <stop offset="1" stop-color="#a3e635" />
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="#121419" />
+  <path d="M222 500a290 290 0 0 1 580 0z" fill="url(#sol)" />
+  <rect x="222" y="554" width="580" height="72" rx="36" fill="#fff" />
+  <rect x="302" y="678" width="420" height="52" rx="26" fill="#fff" opacity=".62" />
+  <rect x="392" y="782" width="240" height="34" rx="17" fill="#fff" opacity=".34" />
 </svg>

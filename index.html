@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=2" />
     <!--
       `interactive-widget=resizes-content`: en Android el teclado pasa a encoger el
       viewport, así que el botón de guardar nunca queda debajo. iOS lo ignora — ahí lo
@@ -24,7 +24,8 @@
     -->
     <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!-- `?v=`: iOS guarda el icono por su dirección; sin cambiarla podía volver a poner el viejo. -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <!--
       `black-translucent` y no `default`: con `default`, instalada en el iPhone, iOS deja
@@ -99,29 +100,36 @@
       #splash.fuera .splash-marca svg {
         transform: scale(1.12);
       }
+      /*
+       * El icono de la app: un atardecer cuyo reflejo son los pendientes. Los colores van a
+       * mano, y no de tokens.css, porque es la marca: igual en los dos temas e igual al
+       * icono de la pantalla de inicio (public/icon.svg).
+       */
       .s-fondo {
-        fill: rgb(var(--hero-to));
+        fill: #121419;
       }
-      /* Las cuatro piezas del icono entran una tras otra, como al armar la semana. */
-      .s-t {
+      [data-theme='dark'] .splash-marca svg {
+        box-shadow: 0 0 0 1px rgb(var(--line));
+      }
+      /* Sale el sol desde el horizonte y después aparece su reflejo, línea por línea. */
+      .s-sol {
+        animation: s-salir 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+      }
+      .s-r {
+        fill: #fff;
         transform-box: fill-box;
         transform-origin: center;
-        animation: s-pieza 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation: s-reflejo 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
-      .s-t1 {
-        fill: rgb(var(--hero-fg));
-        animation-delay: 0.25s;
-      }
-      .s-t2 {
-        fill: rgb(var(--accent));
+      .s-r1 {
         animation-delay: 0.4s;
       }
-      .s-t3 {
-        fill: rgb(var(--accent));
+      .s-r2 {
+        fill-opacity: 0.62;
         animation-delay: 0.55s;
       }
-      .s-t4 {
-        fill: rgb(var(--hero-fg) / 0.45);
+      .s-r3 {
+        fill-opacity: 0.34;
         animation-delay: 0.7s;
       }
       .splash-nombre {
@@ -174,10 +182,15 @@
           transform: scale(0.9);
         }
       }
-      @keyframes s-pieza {
+      @keyframes s-salir {
+        from {
+          transform: translateY(300px);
+        }
+      }
+      @keyframes s-reflejo {
         from {
           opacity: 0;
-          transform: scale(0.4);
+          transform: scaleX(0.2);
         }
       }
       @keyframes s-subir {
@@ -209,12 +222,22 @@
   <body>
     <div id="splash" aria-hidden="true">
       <div class="splash-marca">
-        <svg viewBox="0 0 128 128" role="presentation">
-          <rect class="s-fondo" width="128" height="128" rx="28" />
-          <rect class="s-t s-t1" x="30" y="30" width="30" height="30" rx="9" />
-          <rect class="s-t s-t2" x="68" y="30" width="30" height="30" rx="9" />
-          <rect class="s-t s-t3" x="30" y="68" width="30" height="30" rx="9" />
-          <rect class="s-t s-t4" x="68" y="68" width="30" height="30" rx="9" />
+        <svg viewBox="0 0 1024 1024" role="presentation">
+          <defs>
+            <linearGradient id="s-lima" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d9f99d" />
+              <stop offset="1" stop-color="#a3e635" />
+            </linearGradient>
+            <!-- El horizonte: por debajo de él el sol todavía no se ve. -->
+            <clipPath id="s-cielo"><rect width="1024" height="500" /></clipPath>
+          </defs>
+          <rect class="s-fondo" width="1024" height="1024" />
+          <g clip-path="url(#s-cielo)">
+            <path class="s-sol" d="M222 500a290 290 0 0 1 580 0z" fill="url(#s-lima)" />
+          </g>
+          <rect class="s-r s-r1" x="222" y="554" width="580" height="72" rx="36" />
+          <rect class="s-r s-r2" x="302" y="678" width="420" height="52" rx="26" />
+          <rect class="s-r s-r3" x="392" y="782" width="240" height="34" rx="17" />
         </svg>
         <span class="splash-nombre">MyLife</span>
         <span class="splash-linea"></span>

@@ -157,7 +157,9 @@ que saber antes de tocar código:
 - **El diseño**: colores, tipografías, tamaños, distribución de las pantallas. Los
   arreglos de celular se hacen sin que la app se vea distinta.
 - **El nombre y los iconos** (`manifest.json`, `apple-touch-icon`): cambiarlos obliga a
-  borrar y volver a añadir el icono en el iPhone.
+  borrar y volver a añadir el icono en el iPhone. El logo es el atardecer (lo eligió el dueño): el dibujo está
+  en `public/icon.svg`, los PNG salen de él a sangre y la animación de inicio lo repite en
+  `index.html`; si cambia uno, cambian los tres, y se sube el `?v=` de sus enlaces.
 - Los datos fijos de `src/data/` (horario real, calendario del colegio, plan de entreno).
 
 ## Despliegue
