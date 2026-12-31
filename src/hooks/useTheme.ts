@@ -6,12 +6,13 @@ export type ThemePreference = 'light' | 'dark' | 'system'
 // primer pintado para evitar el destello al recargar.
 const STORAGE_KEY = 'mivida:theme:v1'
 
+/** Sin nada elegido se abre en claro: el blanco es el aspecto principal de la app. */
 function readStorage(): ThemePreference {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    return raw === 'light' || raw === 'dark' || raw === 'system' ? raw : 'system'
+    return raw === 'light' || raw === 'dark' || raw === 'system' ? raw : 'light'
   } catch {
-    return 'system'
+    return 'light'
   }
 }
 
@@ -31,7 +32,7 @@ function apply(pref: ThemePreference) {
   document.documentElement.setAttribute('data-theme', resolved)
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', resolved === 'dark' ? '#0d0e11' : '#f4f5f7')
+    ?.setAttribute('content', resolved === 'dark' ? '#0d0e11' : '#ffffff')
 }
 
 function emit() {
@@ -57,7 +58,7 @@ export function useTheme() {
   const preference = useSyncExternalStore(
     subscribe,
     () => cache,
-    () => 'system' as ThemePreference,
+    () => 'light' as ThemePreference,
   )
 
   const setPreference = useCallback((next: ThemePreference) => {

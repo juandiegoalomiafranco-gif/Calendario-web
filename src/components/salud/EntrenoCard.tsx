@@ -4,6 +4,7 @@ import { SESSION_META } from '../../data/sessionMeta'
 import { hora12, relativeDay } from '../../lib/dates'
 import { cx } from '../../lib/cx'
 import { horas, numero, reloj } from './formato'
+import { RutaMapa } from './RutaMapa'
 import type { Entreno } from './tipos'
 
 /** De suave a máxima con un solo color cada vez más lleno: es una escala, no cinco cosas. */
@@ -98,6 +99,7 @@ export function EntrenoCard({ entreno: e, abierto = false }: { entreno: Entreno;
     e.anaerobico != null && { nombre: 'Anaeróbico', valor: numero(e.anaerobico, 1), unidad: '/5' },
   ].filter((c): c is { nombre: string; valor: string; unidad: string | undefined } => !!c)
 
+  const conRuta = (e.ruta?.length ?? 0) > 2
   const hayDetalle = extras.length > 0 || e.zonas || e.parciales
 
   return (
@@ -114,6 +116,12 @@ export function EntrenoCard({ entreno: e, abierto = false }: { entreno: Entreno;
           </p>
         </div>
       </header>
+
+      {conRuta && (
+        <div className="mt-4">
+          <RutaMapa ruta={e.ruta!} />
+        </div>
+      )}
 
       <dl className="mt-4 grid grid-cols-3 gap-3">
         {cifras.slice(0, 3).map((c) => (

@@ -26,7 +26,7 @@ function Pestana({ to, label, Icon, end }: NavItem) {
 }
 
 /**
- * Navegación de móvil: una píldora negra que flota sobre el contenido, solo iconos,
+ * Navegación de móvil: una píldora que flota (blanca en el tema claro) sobre el contenido, solo iconos,
  * con el activo en un círculo lima y el «+» en el centro. En escritorio la sustituye
  * el rail de iconos.
  *
@@ -56,7 +56,7 @@ export function BottomNav() {
           teclado > 0 && 'hidden',
         )}
       >
-        <div className="pointer-events-auto mx-auto flex h-[68px] w-[min(334px,calc(100%-2rem))] items-center justify-between rounded-full bg-hero-to px-2.5 shadow-lg">
+        <div className="pointer-events-auto mx-auto flex h-[68px] w-[min(334px,calc(100%-2rem))] items-center justify-between rounded-full border border-line bg-hero-to px-2 shadow-lg">
           {primeras.map((item) => (
             <Pestana key={item.to} {...item} />
           ))}

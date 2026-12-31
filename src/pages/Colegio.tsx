@@ -74,8 +74,8 @@ export function Colegio() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
         {/* Tarjeta de hoy */}
-        <div className="rounded-[22px] bg-hero-to p-5 text-hero-fg">
-          <p className="text-micro uppercase text-brand">Hoy es</p>
+        <div className="rounded-[22px] border border-line bg-hero-to p-5 text-hero-fg shadow-card">
+          <p className="text-micro uppercase text-content-muted dark:text-brand">Hoy es</p>
           {cycle.schoolDay && cycle.cycleDay ? (
             <>
               <p className="text-display lg:text-4xl">
@@ -98,7 +98,7 @@ export function Colegio() {
             <button
               type="button"
               onClick={() => setSelectedDay(next.cycleDay)}
-              className="mt-3 block w-full rounded-2xl bg-hero-fg/10 px-3 py-2.5 text-left transition-colors hover:bg-hero-fg/20"
+              className="mt-3 block w-full rounded-2xl bg-hero-fg/5 px-3 py-2.5 text-left transition-colors hover:bg-hero-fg/10 dark:bg-hero-fg/10 dark:hover:bg-hero-fg/20"
             >
               <span className="block text-[11px] font-bold uppercase tracking-wider opacity-70">
                 {cycle.schoolDay ? 'Después' : 'Siguiente día de colegio'}
@@ -115,13 +115,13 @@ export function Colegio() {
           <button
             type="button"
             onClick={() => setFixing((v) => !v)}
-            className="mt-4 inline-flex items-center rounded-full bg-hero-fg/15 px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-hero-fg/25"
+            className="mt-4 inline-flex items-center rounded-full bg-hero-fg/5 px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-hero-fg/10 dark:bg-hero-fg/15 dark:hover:bg-hero-fg/25"
           >
             {fixing ? 'Cerrar' : '¿No es el día correcto?'}
           </button>
 
           {fixing && (
-            <div className="mt-3 rounded-2xl bg-hero-fg/10 p-3">
+            <div className="mt-3 rounded-2xl bg-hero-fg/5 p-3 dark:bg-hero-fg/10">
               <p className="mb-2 text-xs opacity-90">Hoy en realidad es el…</p>
               <div className="grid grid-cols-6 gap-1.5">
                 {CYCLE_DAYS.map((d) => (
@@ -133,7 +133,7 @@ export function Colegio() {
                       setSelectedDay(d)
                       setFixing(false)
                     }}
-                    className="min-h-[40px] rounded-xl bg-hero-fg/20 text-sm font-bold transition-colors hover:bg-hero-fg/35"
+                    className="min-h-[40px] rounded-xl bg-hero-fg/10 text-sm font-bold transition-colors hover:bg-hero-fg/20 dark:bg-hero-fg/20 dark:hover:bg-hero-fg/35"
                   >
                     {d}
                   </button>

@@ -187,7 +187,7 @@ export function MiDia() {
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_1fr] lg:gap-6">
         {/* Resumen: en el celular va primero; en el computador, arriba a la derecha. */}
-        <section className="flex flex-col gap-4 rounded-3xl bg-hero-to p-5 text-hero-fg lg:col-start-2 lg:row-start-1">
+        <section className="flex flex-col gap-4 rounded-3xl border border-line bg-hero-to p-5 text-hero-fg shadow-card lg:col-start-2 lg:row-start-1">
           <div>
             <p className="text-caption text-hero-fg/65">
               {enCurso

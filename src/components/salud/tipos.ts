@@ -60,6 +60,8 @@ export interface Entreno {
   zonas?: [number, number, number, number, number]
   /** Segundos por kilómetro de cada parcial. */
   parciales?: number[]
+  /** Puntos [latitud, longitud] del GPS, en orden. */
+  ruta?: [number, number][]
 }
 
 export interface DiaValor {
@@ -67,23 +69,51 @@ export interface DiaValor {
   valor: number | null
 }
 
+/** Una de las cosas que suman o restan en la preparación, de 0 a 100. */
+export interface Factor {
+  nombre: string
+  valor: number
+}
+
+interface Macro {
+  g: number
+  meta?: number
+}
+
+export interface Nutricion {
+  kcal: number
+  meta?: number
+  proteina: Macro
+  carbos: Macro
+  grasa: Macro
+}
+
 export interface DatosSalud {
   fecha: string
   /** "8:52": cuándo llegó lo último del reloj. */
   actualizado?: string
   preparacion?: number
+  /** Qué hay detrás de la preparación; de 4 a 7 para que el radar se lea. */
+  factores?: Factor[]
   /** Batería corporal ahora, 0–100. */
   energia?: number
   sueno?: Sueno
   signos: Signo[]
   curvaEnergia?: PuntoDia[]
   curvaEstres?: PuntoDia[]
+  /** Estrés medio de hoy, 0–100. */
+  estres?: number
   pasos?: { valor: number; meta?: number }
   calorias?: { activas: number; total?: number }
   pisos?: { valor: number; meta?: number }
   /** Minutos de intensidad de la semana. */
   intensidad?: { valor: number; meta?: number }
+  /** El reloj no la mide: solo sale si algún día se anota en otro sitio. */
+  nutricion?: Nutricion
+  /** Los más recientes primero. */
   entrenos: Entreno[]
+  /** Kilómetros de cada día de la semana, de lunes a domingo. */
+  distanciaSemana?: { dias: DiaValor[]; meta?: number }
   /** Carga de cada día de la semana, de lunes a domingo. */
   cargaSemana?: { dias: DiaValor[]; optimo?: { min: number; max: number } }
   vo2max?: number
@@ -95,5 +125,7 @@ export interface DatosSalud {
     reposo: DiaValor[]
     preparacion: DiaValor[]
     vo2max: DiaValor[]
+    /** En kilos. Los días sin pesarse van en `null`. */
+    peso?: DiaValor[]
   }
 }

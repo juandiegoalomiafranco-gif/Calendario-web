@@ -48,6 +48,14 @@ export function nivelEnergia(v: number): string {
   return 'Muy baja'
 }
 
+/** También los tramos de Garmin: hasta 25 cuenta como reposo. */
+export function nivelEstres(v: number): string {
+  if (v >= 76) return 'Alto'
+  if (v >= 51) return 'Medio'
+  if (v >= 26) return 'Bajo'
+  return 'En reposo'
+}
+
 /** Una frase corta con qué hacer hoy, sacada solo de la preparación. */
 export function consejo(v: number): string {
   if (v >= 75) return 'Tu cuerpo aguanta un entreno fuerte hoy.'

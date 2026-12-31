@@ -77,8 +77,8 @@ export function ColegioCard({ date, noche, onVerHorario, etiquetaBoton, onIrA }:
     const sig = siguienteDia
     const primera = sig ? classesOnly(resolveDay(setup, sig.cycleDay, sig.date))[0] : undefined
     return (
-      <section aria-label="Colegio" className="flex flex-col gap-1 rounded-[22px] bg-hero-to p-4 text-hero-fg lg:p-6">
-        <p className="text-micro uppercase text-brand">{etiqueta}</p>
+      <section aria-label="Colegio" className="flex flex-col gap-1 rounded-[22px] border border-line bg-hero-to p-4 text-hero-fg shadow-card lg:p-6">
+        <p className="text-micro uppercase text-content-muted dark:text-brand">{etiqueta}</p>
         {sig ? (
           <>
             <p className="text-xl font-semibold leading-7">
@@ -107,12 +107,12 @@ export function ColegioCard({ date, noche, onVerHorario, etiquetaBoton, onIrA }:
   return (
     <section
       aria-label="Colegio"
-      className="flex flex-col gap-3.5 rounded-[22px] bg-hero-to p-4 text-hero-fg lg:flex-row lg:items-center lg:gap-7 lg:px-6 lg:py-5"
+      className="flex flex-col gap-3.5 rounded-[22px] border border-line bg-hero-to p-4 text-hero-fg shadow-card lg:flex-row lg:items-center lg:gap-7 lg:px-6 lg:py-5"
     >
-      <p className="text-micro uppercase text-brand lg:hidden">{etiqueta}</p>
+      <p className="text-micro uppercase text-content-muted dark:text-brand lg:hidden">{etiqueta}</p>
       <div className="-mt-1.5 flex items-end justify-between gap-3 lg:contents">
         <div className="min-w-0">
-          <p className="hidden text-micro uppercase text-brand lg:block">{etiqueta}</p>
+          <p className="hidden text-micro uppercase text-content-muted dark:text-brand lg:block">{etiqueta}</p>
           <p className="text-[26px] font-semibold leading-8 tracking-tight lg:text-display">Día {cycle.cycleDay}</p>
           <p className="text-caption text-hero-fg/70">
             {classes.length} clases{salida ? ` · sales a las ${salida}` : ''}
@@ -177,7 +177,7 @@ function Anillo({ hechas, total }: { hechas: number; total: number }) {
           strokeLinecap="round"
           strokeDasharray={`${largo} ${c}`}
           transform="rotate(-90 38 38)"
-          className="stroke-brand"
+          className="stroke-brand-trazo"
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">

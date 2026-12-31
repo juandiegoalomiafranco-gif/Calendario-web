@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { useAncho } from '../../hooks/useAncho'
+import { caminoSuave } from '../../lib/curva'
 
 export interface PuntoCurva {
   label: string
@@ -19,6 +20,8 @@ interface CurvaTactilProps {
   /** Franja de «lo normal en ti». */
   banda?: { min: number; max: number; nombre: string }
   formato?: (v: number) => string
+  /** Sigue la línea por encima de los días sin dato: para lo que no se mide a diario, como el peso. */
+  unir?: boolean
   /** Qué muestra la gráfica, para el lector de pantalla. */
   titulo: string
 }
@@ -41,6 +44,7 @@ export function CurvaTactil({
   escala,
   banda,
   formato,
+  unir,
   titulo,
 }: CurvaTactilProps) {
   const [ref, ancho] = useAncho<HTMLDivElement>()
@@ -68,11 +72,10 @@ export function CurvaTactil({
   const tramos: (typeof conDato)[] = []
   for (const p of conDato) {
     const ultimo = tramos[tramos.length - 1]
-    if (ultimo && ultimo[ultimo.length - 1].i === p.i - 1) ultimo.push(p)
+    if (ultimo && (unir || ultimo[ultimo.length - 1].i === p.i - 1)) ultimo.push(p)
     else tramos.push([p])
   }
-  const linea = (t: typeof conDato) =>
-    t.map((p, k) => `${k ? 'L' : 'M'}${x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join('')
+  const linea = (t: typeof conDato) => caminoSuave(t.map((p) => ({ x: x(p.i), y: y(p.v) })))
 
   const activo = conDato.find((p) => p.i === tocado) ?? conDato[conDato.length - 1]
   const texto = (v: number) =>

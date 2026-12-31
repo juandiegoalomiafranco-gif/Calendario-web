@@ -28,7 +28,7 @@ export function Dial({ nombre, valor, nivel, color, grande }: DialProps) {
         )}
       >
         <svg viewBox={`0 0 ${lado} ${lado}`} className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
-          <circle cx={lado / 2} cy={lado / 2} r={r} fill="none" stroke={color} strokeOpacity={0.18} strokeWidth={grosor} />
+          <circle cx={lado / 2} cy={lado / 2} r={r} fill="none" className="stroke-hero-fg/10" strokeWidth={grosor} />
           {lleno > 0 && (
             <circle
               cx={lado / 2}

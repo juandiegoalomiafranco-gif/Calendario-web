@@ -2,7 +2,7 @@
  * MyLife — tokens de diseño.
  *
  * Referencias visuales: el marco y la paleta neutra vienen del dashboard "Panze"
- * (fondo muy claro, tarjetas blancas, activo en grafito casi negro); los acentos
+ * (tarjetas blancas, activo en grafito casi negro); los acentos
  * de datos, del dashboard verde salvia.
  *
  * Cada color se declara como canales RGB separados por espacios para que Tailwind
@@ -15,17 +15,18 @@
 
 :root {
   /* Superficies */
-  --bg: 244 245 247;
+  /* Blanco de verdad, no gris claro (lo pidió el dueño): lo separan el borde y la sombra. */
+  --bg: 255 255 255;
   --surface: 255 255 255;
   --surface-2: 246 247 249;
-  --surface-3: 237 239 242;
-  --line: 232 234 238;
+  --surface-3: 236 238 242;
+  --line: 230 232 237;
   --line-strong: 214 218 224;
 
   /* Texto */
   --text: 16 18 22;
   --text-muted: 104 110 120;
-  --text-subtle: 148 154 164;
+  --text-subtle: 124 130 141;
 
   /* Principal: grafito casi negro (pastilla activa y botones) */
   --primary: 22 24 29;
@@ -47,6 +48,8 @@
   --brand-strong: 163 216 66;
   --brand-soft: 240 252 220;
   --on-brand: 16 18 22;
+  /* El lima para líneas y aros: el de arriba, tan fino, no se distingue sobre blanco. */
+  --brand-trazo: 101 163 13;
 
   /* Estados */
   --ok: 22 150 87;
@@ -65,15 +68,18 @@
   --on-solid: 255 255 255;
 
   /*
-   * Tarjeta destacada (Patrimonio, escenario de comida). Se queda grafito en los
-   * dos temas: en oscuro `--primary` es casi blanco, así que un degradado de
-   * primary con texto blanco dejaba blanco sobre blanco.
+   * Tarjeta destacada (Patrimonio, Mi día, Salud) y barra de abajo. Blanca en el tema
+   * claro y grafito en el oscuro. `hero-fg` es su texto, que cambia con ella: encima de
+   * `hero-to` nunca va un blanco fijo.
    */
-  --hero-from: 42 45 52;
-  --hero-to: 22 24 29;
-  --hero-fg: 255 255 255;
-  --hero-ok: 74 205 140;
-  --hero-danger: 244 121 121;
+  --hero-from: 246 247 249;
+  --hero-to: 255 255 255;
+  --hero-fg: 16 18 22;
+  --hero-ok: 22 150 87;
+  --hero-danger: 205 51 51;
+
+  /* Franja detrás de la hora y la batería: iOS las pinta siempre en blanco (index.html). */
+  --barra-estado: 22 24 29;
 
   /* Paleta de categorías — materias, tipos de evento, actividades */
   --cat-violet: 124 92 245;
@@ -153,6 +159,7 @@
   --brand-strong: 210 248 140;
   --brand-soft: 38 50 20;
   --on-brand: 16 18 22;
+  --brand-trazo: 190 242 100;
 
   --ok: 62 205 130;
   --ok-soft: 18 56 38;
@@ -166,6 +173,11 @@
   /* Un grafito algo más claro que --bg y --surface, para que la tarjeta se separe */
   --hero-from: 54 58 68;
   --hero-to: 32 35 42;
+  --hero-fg: 255 255 255;
+  --hero-ok: 74 205 140;
+  --hero-danger: 244 121 121;
+
+  --barra-estado: 13 14 17;
 
   /* Categorías aclaradas para mantener contraste sobre fondo oscuro */
   --cat-violet: 165 141 255;

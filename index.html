@@ -12,7 +12,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <meta name="theme-color" content="#f4f5f7" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="MyLife — la app del celular de Juan Diego para organizar toda su vida: colegio, tareas, entrenamiento, dieta, finanzas, calendario y pendientes en un solo sitio."
@@ -42,13 +42,13 @@
       // Debe mantenerse en sintonía con src/hooks/useTheme.ts.
       (function () {
         try {
-          var stored = localStorage.getItem('mivida:theme:v1') || 'system'
+          var stored = localStorage.getItem('mivida:theme:v1') || 'light'
           var dark =
             stored === 'dark' ||
             (stored === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
           document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
           var meta = document.querySelector('meta[name="theme-color"]')
-          if (meta) meta.setAttribute('content', dark ? '#0d0e11' : '#f4f5f7')
+          if (meta) meta.setAttribute('content', dark ? '#0d0e11' : '#ffffff')
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'light')
         }
@@ -153,8 +153,7 @@
       }
       /*
        * Detrás de la hora y la batería. Con la barra translúcida iOS las pinta siempre en
-       * blanco: en el tema claro irían blanco sobre gris claro, así que van sobre grafito
-       * (el mismo de las tarjetas destacadas). En el oscuro la franja es del color del
+       * blanco: en el tema claro irían blanco sobre blanco, así que van sobre grafito. En el oscuro la franja es del color del
        * fondo y la app se ve como siempre. Mide lo que la zona segura de arriba: 0 en el
        * computador y en Safari, así que solo existe con la app instalada. Va encima de
        * todo, también de la pantalla de bienvenida, como la barra de estado misma.
@@ -167,10 +166,7 @@
         height: env(safe-area-inset-top);
         z-index: 2147483001;
         pointer-events: none;
-        background-color: rgb(var(--hero-to));
-      }
-      [data-theme='dark'] #barra-estado {
-        background-color: rgb(var(--bg));
+        background-color: rgb(var(--barra-estado));
       }
       @keyframes s-entrar {
         from {

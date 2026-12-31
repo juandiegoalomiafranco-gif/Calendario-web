@@ -42,7 +42,7 @@ Desarrollo: `npm install && npm run dev`. Antes de dar algo por bueno:
 `position: fixed; inset: 0` (instalada en el iPhone, `100%`/`dvh` se quedaban cortos y
 dejaban una franja vacía abajo). Es una columna: barra superior (escritorio) y **el
 contenido con el scroll dentro** (`#app-scroll`). La barra de abajo del celular es una
-píldora negra que **flota sobre el contenido** con `position: absolute` dentro del
+píldora que **flota sobre el contenido** con `position: absolute` dentro del
 armazón — **nunca** `fixed` ella misma: como el armazón no se mueve, la barra tampoco
 se mueve con el rebote de iOS ni al abrirse el teclado (y se esconde mientras el
 teclado está arriba). Detrás lleva un degradado del color de fondo para que lo que pasa
@@ -106,8 +106,10 @@ La app tiene que abrir en menos de un segundo, también con mala señal:
   `@media (pointer: coarse)` de `src/styles/index.css`; no lo bajes.
 - Los colores salen de `tokens.css` vía Tailwind (`bg-surface`, `text-content`…).
   Nunca un color a mano: hay modo claro y oscuro. El acento de «lo activo» es el
-  verde lima `brand` (`bg-brand text-brand-on`); las tarjetas destacadas son grafito
-  `bg-hero-to text-hero-fg` en los dos temas.
+  verde lima `brand` (`bg-brand text-brand-on`); para líneas y aros finos, `brand-trazo`.
+  El tema principal es el claro, con fondo **blanco** (lo pidió el dueño), y es el que sale
+  si no se ha elegido otro. Las tarjetas destacadas van en `bg-hero-to text-hero-fg`:
+  blancas en el claro y grafito en el oscuro.
 - La letra va con la escala de `tailwind.config.ts` (`text-title`, `text-section`,
   `text-body`, `text-caption`, `text-micro`) y pesos medios; `font-extrabold` casi no
   se usa: con todo en negrita la pantalla se veía saturada.

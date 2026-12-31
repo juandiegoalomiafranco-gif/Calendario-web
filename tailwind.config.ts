@@ -57,6 +57,7 @@ export default {
           DEFAULT: token('brand'),
           strong: token('brand-strong'),
           soft: token('brand-soft'),
+          trazo: token('brand-trazo'),
           on: token('on-brand'),
         },
         /** Texto sobre fondos saturados: blanco en claro, casi negro en oscuro. */
