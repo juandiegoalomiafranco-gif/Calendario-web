@@ -25,8 +25,10 @@ Desarrollo: `npm install && npm run dev`. Antes de dar algo por bueno:
 | `src/pages/` | Una pantalla por ruta (22 rutas, ver `src/App.tsx`) |
 | `src/components/layout/` | El armazón: `AppShell`, `BottomNav` (móvil), `IconRail` (escritorio), `TopBar` |
 | `src/components/inicio/` | El Inicio: tira de días, tarjeta del colegio, horario del día, resúmenes |
-| `src/components/midia/` | Mi día: agenda con los huecos libres y la hoja para añadir |
+| `src/components/midia/` | Mi día: el Hero (`HeroDia`: día del ciclo, clase de ahora y la que sigue), la lista «Para hoy» (`ParaHoy`: plan, pendientes y eventos juntos), los ratos libres y, solo en el computador, la agenda |
 | `src/components/memoria/` | El mapa de la memoria: lienzo (canvas + `d3-force`), panel de la nota y su Markdown |
+| `src/components/salud/` | Panel de salud (`<PanelSalud datos={…}/>`): no sabe de dónde salen los datos, solo pide `DatosSalud` (`tipos.ts`). Se ve con datos inventados en `/#/salud-muestra`, que no está en ningún menú |
+| `src/components/anadir/` | Piezas de los formularios de añadir (título, día, hora, duración, importancia), compartidas por el «+» (`QuickAddSheet`) y por las hojas de cada pantalla |
 | `src/components/ui/` | Piezas compartidas: `Sheet`, `Button`, `Card`, `Field`, `RichText`… |
 | `src/hooks/` | Un hook por dominio (`useSchool`, `useFinance`, `useTrainingLog`…) |
 | `src/lib/` | Supabase, sincronización, fechas, ciclo del colegio, texto enriquecido |
@@ -40,12 +42,13 @@ Desarrollo: `npm install && npm run dev`. Antes de dar algo por bueno:
 `.app-shell` ocupa **exactamente** la pantalla: va anclado a los cuatro bordes con
 `position: fixed; inset: 0` (instalada en el iPhone, `100%`/`dvh` se quedaban cortos y
 dejaban una franja vacía abajo). Es una columna: barra superior (escritorio) y **el
-contenido con el scroll dentro** (`#app-scroll`). La barra de abajo del celular es una
-píldora negra que **flota sobre el contenido** con `position: absolute` dentro del
-armazón — **nunca** `fixed` ella misma: como el armazón no se mueve, la barra tampoco
-se mueve con el rebote de iOS ni al abrirse el teclado (y se esconde mientras el
-teclado está arriba). Detrás lleva un degradado del color de fondo para que lo que pasa
-por debajo se desvanezca. El contenido deja abajo el hueco de la barra. Lleva
+contenido con el scroll dentro** (`#app-scroll`). La barra de abajo del celular va
+**anclada al borde** con `position: absolute` dentro del armazón — **nunca** `fixed` ella
+misma: como el armazón no se mueve, la barra tampoco se mueve con el rebote de iOS ni al
+abrirse el teclado (y se esconde mientras el teclado está arriba). Su fondo baja hasta el
+borde físico y por dentro deja sitio al indicador de inicio: antes era una píldora
+flotante y el aire de debajo se veía como un hueco vacío; no la vuelvas a despegar. El
+contenido deja abajo el hueco de la barra. Lleva
 cuatro pestañas (Mi día, Colegio, Pendientes, Calendario) y el «+» de añadir en el
 centro. En el celular la app abre en Mi día (`main.tsx`); «Más» está en la cabecera de Mi
 día y del Inicio, y es por donde se llega al Inicio, a Memoria y a lo demás.
@@ -56,6 +59,9 @@ cualquier cosa que toque scroll tiene que ir contra `#app-scroll` (`SCROLL_AREA_
 El teclado del celular es el otro caso raro: en iOS **no encoge el viewport**, así que
 lo que quede abajo se va detrás del teclado. Lo mide `useKeyboardInset`
 (`src/hooks/useKeyboardInset.ts`) y lo usan `AppShell` y `Sheet` para apartarse.
+Un grupo de botones dentro de un formulario va en `GrupoCampo`, no en `Field`: `Field` es un
+`<label>` y tocar su rótulo elegía la primera opción. Al guardar se confirma con `avisar()`
+(`src/lib/aviso.ts`).
 
 La franja vacía que quedaba abajo, instalada en el iPhone, la causaba la barra de
 estado en estilo `default`: iOS dejaba la vista web ~50 pt más corta y el hueco quedaba
@@ -67,8 +73,9 @@ zona segura de arriba, así que fuera de la app instalada vale 0. **No vuelvas a
 `default`.** iOS lee esa etiqueta al instalar: si cambia, hay que volver a añadir la app
 a la pantalla de inicio.
 
-`src/lib/huecoInferiorIOS.ts` es un intento anterior (estira `.app-shell` si el
-viewport sale ~dos barras de estado corto); con la barra translúcida vale 0. Al final
+Aun así, a veces iOS entrega el viewport corto en **una** barra de estado (873 pt de 932
+en el iPhone del dueño). `src/lib/huecoInferiorIOS.ts` lo detecta y estira `.app-shell`,
+el documento y las hojas con `--hueco-ios-abajo`; con el viewport sano vale 0. Al final
 de Ajustes sale una línea con esas medidas: con la app bien instalada, «ventana» debe
 coincidir con «pantalla».
 
@@ -104,8 +111,10 @@ La app tiene que abrir en menos de un segundo, también con mala señal:
   `@media (pointer: coarse)` de `src/styles/index.css`; no lo bajes.
 - Los colores salen de `tokens.css` vía Tailwind (`bg-surface`, `text-content`…).
   Nunca un color a mano: hay modo claro y oscuro. El acento de «lo activo» es el
-  verde lima `brand` (`bg-brand text-brand-on`); las tarjetas destacadas son grafito
-  `bg-hero-to text-hero-fg` en los dos temas.
+  verde lima `brand` (`bg-brand text-brand-on`); para líneas y aros finos, `brand-trazo`.
+  El tema principal es el claro, con fondo **blanco** (lo pidió el dueño), y es el que sale
+  si no se ha elegido otro. Las tarjetas destacadas van en `bg-hero-to text-hero-fg`:
+  blancas en el claro y grafito en el oscuro.
 - La letra va con la escala de `tailwind.config.ts` (`text-title`, `text-section`,
   `text-body`, `text-caption`, `text-micro`) y pesos medios; `font-extrabold` casi no
   se usa: con todo en negrita la pantalla se veía saturada.
@@ -153,7 +162,9 @@ que saber antes de tocar código:
 - **El diseño**: colores, tipografías, tamaños, distribución de las pantallas. Los
   arreglos de celular se hacen sin que la app se vea distinta.
 - **El nombre y los iconos** (`manifest.json`, `apple-touch-icon`): cambiarlos obliga a
-  borrar y volver a añadir el icono en el iPhone.
+  borrar y volver a añadir el icono en el iPhone. El logo es el atardecer (lo eligió el dueño): el dibujo está
+  en `public/icon.svg`, los PNG salen de él a sangre y la animación de inicio lo repite en
+  `index.html`; si cambia uno, cambian los tres, y se sube el `?v=` de sus enlaces.
 - Los datos fijos de `src/data/` (horario real, calendario del colegio, plan de entreno).
 
 ## Despliegue

@@ -16,7 +16,7 @@ export function BreakdownBars({ rows, suffix }: { rows: BreakdownRow[]; suffix?:
   const max = Math.max(...rows.map((r) => r.count), 1)
 
   return (
-    <div className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-4 shadow-card">
+    <div className="flex flex-col gap-3">
       {rows.map((r) => (
         <div key={r.key} className="flex items-center gap-3">
           <span

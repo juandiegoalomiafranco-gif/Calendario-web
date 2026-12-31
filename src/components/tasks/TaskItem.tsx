@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Trash2 } from 'lucide-react'
 import {
   PERSONAL_AREA_META,
   TASK_KIND_META,
@@ -9,20 +9,23 @@ import { colorOf } from '../../data/palette'
 import { useSchoolSetup } from '../../hooks/useSchool'
 import { relativeDay, todayIso } from '../../lib/dates'
 import { cx } from '../../lib/cx'
+import { CasillaHecho } from '../midia/CasillaHecho'
 
 interface TaskItemProps {
   task: Task
   onToggle: (id: string) => void
   onOpen?: (task: Task) => void
+  /** Si viene, sale el botón de eliminar dentro de la tarjeta. */
+  onRemove?: (id: string) => void
   /** Oculta la materia cuando la lista ya está dentro de una clase. */
   hideClass?: boolean
 }
 
 /**
  * Tarjeta de pendiente al estilo «My Tasks» de la referencia: fondo pastel según
- * la urgencia, barra de color a la izquierda y botón de completar a la derecha.
+ * la urgencia, barra de color a la izquierda y casilla de completar delante, la misma de Mi día.
  */
-export function TaskItem({ task, onToggle, onOpen, hideClass }: TaskItemProps) {
+export function TaskItem({ task, onToggle, onOpen, onRemove, hideClass }: TaskItemProps) {
   const { setup } = useSchoolSetup()
   const personal = task.scope === 'personal'
   const area = personal ? (PERSONAL_AREA_META[task.area ?? 'otro'] ?? PERSONAL_AREA_META.otro) : null
@@ -40,6 +43,8 @@ export function TaskItem({ task, onToggle, onOpen, hideClass }: TaskItemProps) {
         !task.done && urgency.color.accent,
       )}
     >
+      <CasillaHecho hecho={task.done} titulo={task.title} onClick={() => onToggle(task.id)} />
+
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           {area ? (
@@ -74,7 +79,7 @@ export function TaskItem({ task, onToggle, onOpen, hideClass }: TaskItemProps) {
           >
             <span
               className={cx(
-                'block text-sm font-bold text-content',
+                'block text-body font-semibold text-content',
                 task.done && 'line-through',
               )}
             >
@@ -82,7 +87,7 @@ export function TaskItem({ task, onToggle, onOpen, hideClass }: TaskItemProps) {
             </span>
           </button>
         ) : (
-          <p className={cx('mt-0.5 text-sm font-bold text-content', task.done && 'line-through')}>
+          <p className={cx('mt-0.5 text-body font-semibold text-content', task.done && 'line-through')}>
             {task.title}
           </p>
         )}
@@ -104,20 +109,16 @@ export function TaskItem({ task, onToggle, onOpen, hideClass }: TaskItemProps) {
         )}
       </div>
 
-      <button
-        type="button"
-        onClick={() => onToggle(task.id)}
-        aria-pressed={task.done}
-        aria-label={task.done ? `Marcar ${task.title} como pendiente` : `Marcar ${task.title} como hecha`}
-        className={cx(
-          'grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-colors',
-          task.done
-            ? 'border-transparent bg-ok text-on-solid'
-            : 'border-line-strong bg-surface/60 text-transparent hover:border-ok hover:text-ok',
-        )}
-      >
-        <Check size={15} strokeWidth={3} aria-hidden />
-      </button>
+      {onRemove && (
+        <button
+          type="button"
+          onClick={() => onRemove(task.id)}
+          aria-label={`Eliminar ${task.title}`}
+          className="-my-2 -mr-2 grid h-11 w-11 shrink-0 place-items-center text-content-subtle transition-colors hover:text-danger"
+        >
+          <Trash2 size={16} aria-hidden />
+        </button>
+      )}
     </div>
   )
 }

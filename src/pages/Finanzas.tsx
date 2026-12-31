@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeftRight, Pencil, Plus, Repeat, Tags, Wallet, X } from 'lucide-react'
-import { todayIso } from '../lib/dates'
+import { formatShort, todayIso } from '../lib/dates'
 import {
   formatCOP,
   formatCOPExacto,
@@ -188,17 +188,22 @@ export function Finanzas() {
       <PageHeader
         title="Finanzas"
         description="En pesos colombianos (COP)."
-        actions={PANELS.map(({ id, label, Icon }) => (
-          <Button
-            key={id}
-            variant={panel === id ? 'primary' : 'outline'}
-            onClick={() => setPanel(panel === id ? null : id)}
-          >
-            <Icon size={16} aria-hidden />
-            {label}
-          </Button>
-        ))}
-      />
+      >
+        {/* En una sola fila que se desliza: apiladas eran tres filas antes de ver la plata. */}
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+          {PANELS.map(({ id, label, Icon }, i) => (
+            <Button
+              key={id}
+              variant={panel === id || (i === 0 && !panel) ? 'primary' : 'outline'}
+              aria-pressed={panel === id}
+              onClick={() => setPanel(panel === id ? null : id)}
+            >
+              <Icon size={16} aria-hidden />
+              {label}
+            </Button>
+          ))}
+        </div>
+      </PageHeader>
 
       {panel === 'account' && <AccountForm fin={fin} onDone={() => setPanel(null)} />}
       {editing && (
@@ -210,14 +215,14 @@ export function Finanzas() {
       {panel === 'categories' && <CategoriesPanel fin={fin} />}
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3 lg:gap-5">
-        <div className="rounded-[22px] bg-hero-to p-5 text-hero-fg lg:col-span-2">
+        <div className="rounded-[22px] border border-line bg-hero-to p-5 text-hero-fg shadow-card lg:col-span-2">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-hero-fg/70">
             Patrimonio
           </p>
           <p className="mt-0.5 text-3xl font-semibold tabular tracking-tight lg:text-4xl">
             {formatCOP(patrimonio)}
           </p>
-          <p className="mt-0.5 text-[11px] text-hero-fg/55">
+          <p className="mt-0.5 text-[11px] text-hero-fg/65">
             Solo tu plata. Lo que pagan tus papás se lleva aparte.
           </p>
 
@@ -306,7 +311,7 @@ export function Finanzas() {
                       type="button"
                       onClick={() => fin.removeAccount(a.id)}
                       aria-label={`Borrar ${a.name}`}
-                      className="shrink-0 text-content-subtle transition-colors hover:text-danger"
+                      className="-mr-1.5 grid h-7 w-7 place-items-center [@media(pointer:coarse)]:-mr-3 shrink-0 text-content-subtle transition-colors hover:text-danger"
                     >
                       <X size={14} aria-hidden />
                     </button>
@@ -355,12 +360,12 @@ export function Finanzas() {
           {gastoPorMes.some((m) => m.value > 0) && (
             <Card>
               <CardHeader title="Gasto por mes" />
-              <WeeklyBars bars={gastoPorMes} />
+              <WeeklyBars bars={gastoPorMes} vacio="Todavía no has anotado gastos." />
             </Card>
           )}
           {ahorroTrend.some((p) => p.value !== 0) && (
             <Card>
-              <CardHeader title="Evolución (neto acumulado)" />
+              <CardHeader title="Neto acumulado" />
               <TrendLine points={ahorroTrend} unit="miles de COP" decimals={0} />
             </Card>
           )}
@@ -372,6 +377,7 @@ export function Finanzas() {
           {transactions.length > 0 && (
             <Card>
               <CardHeader
+                className="flex-wrap"
                 title="Gasto por categoría"
                 action={
                   <SegmentedControl
@@ -423,7 +429,7 @@ export function Finanzas() {
                           {t.description || t.category || (t.kind === 'gasto' ? 'Gasto' : 'Ingreso')}
                         </p>
                         <p className="truncate text-xs text-content-muted">
-                          {t.date}
+                          {formatShort(t.date)}
                           {t.source === 'papas' ? ' · Papás' : acc ? ` · ${acc.name}` : ''}
                           {t.sourceDetail ? ` · ${t.sourceDetail}` : ''}
                         </p>
@@ -441,7 +447,7 @@ export function Finanzas() {
                         type="button"
                         onClick={() => fin.removeTransaction(t.id)}
                         aria-label="Borrar movimiento"
-                        className="shrink-0 text-content-subtle transition-colors hover:text-danger"
+                        className="-mr-1.5 grid h-7 w-7 place-items-center [@media(pointer:coarse)]:-mr-3 shrink-0 text-content-subtle transition-colors hover:text-danger"
                       >
                         <X size={14} aria-hidden />
                       </button>

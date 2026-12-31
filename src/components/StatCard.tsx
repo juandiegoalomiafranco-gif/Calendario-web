@@ -14,7 +14,7 @@ interface StatCardProps {
 /** Cifra destacada con su etiqueta. */
 export function StatCard({ label, value, unit, Icon, caption, tone }: StatCardProps) {
   return (
-    <div className="flex min-w-0 flex-col rounded-3xl border border-line bg-surface p-4 shadow-card">
+    <div className="flex min-w-0 flex-col rounded-3xl border border-line bg-surface p-4 shadow-sm">
       <div className="flex items-center gap-2">
         {Icon && (
           <span
@@ -26,10 +26,10 @@ export function StatCard({ label, value, unit, Icon, caption, tone }: StatCardPr
             <Icon size={15} strokeWidth={2.2} aria-hidden />
           </span>
         )}
-        <span className="truncate text-sm text-content-muted">{label}</span>
+        <span className="line-clamp-2 min-w-0 text-caption text-content-muted">{label}</span>
       </div>
 
-      <p className="mt-2 text-2xl font-extrabold tabular tracking-tight text-content">
+      <p className="mt-2 text-2xl font-semibold tabular tracking-tight text-content">
         {value}
         {unit && <span className="ml-1 text-sm font-semibold text-content-subtle">{unit}</span>}
       </p>

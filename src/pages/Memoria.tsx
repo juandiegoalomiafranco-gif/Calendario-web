@@ -398,7 +398,7 @@ export function Memoria() {
       <div
         className={cx(
           'absolute right-3 z-10 lg:flex-col overflow-hidden rounded-full border border-line bg-surface shadow-card',
-          'bottom-[calc(env(safe-area-inset-bottom)+6rem)] lg:bottom-5 lg:left-5 lg:right-auto lg:flex',
+          'bottom-[calc(env(safe-area-inset-bottom)+5.25rem)] lg:bottom-5 lg:left-5 lg:right-auto lg:flex',
           nodo || buscando ? 'hidden' : 'flex',
         )}
       >

@@ -2,9 +2,13 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Plus } from 'lucide-react'
 import { Agenda } from '../components/midia/Agenda'
-import { CasillaHecho } from '../components/midia/CasillaHecho'
+import { HeroDia } from '../components/midia/HeroDia'
+import { HuecosLibres } from '../components/midia/HuecosLibres'
+import { ParaHoy } from '../components/midia/ParaHoy'
 import { PlanSheet, type Borrador } from '../components/midia/PlanSheet'
 import { MAS_ITEM } from '../components/layout/navItems'
+import { DayScheduleSheet } from '../components/inicio/DaySchedule'
+import { LoProximo } from '../components/inicio/ResumenInicio'
 import { WeekStrip } from '../components/inicio/WeekStrip'
 import { Button } from '../components/ui/Button'
 import { TASK_KIND_META, URGENCY_META, URGENCY_ORDER, type Task } from '../data/schoolTypes'
@@ -20,14 +24,16 @@ import {
   dayNumber,
   esFechaIso,
   formatMonthYear,
-  hora12,
+  formatShort,
   nowMinutes,
   relativeDay,
+  saludo,
   todayIso,
+  weekDays,
   weekdayLong,
 } from '../lib/dates'
-import { ocurreEn } from '../lib/eventos'
-import { aHora, armarDia, duracion, primerHueco } from '../lib/planDia'
+import { diasEnVentana, ocurreEn } from '../lib/eventos'
+import { aHora, armarDia, primerHueco, tocaEseDia } from '../lib/planDia'
 
 const mayuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 
@@ -59,11 +65,12 @@ export function MiDia() {
   const esHoy = dia === hoy
 
   const { config } = useSchoolConfig()
-  const { classes } = useSchoolDay(dia)
+  const { classes, cycle } = useSchoolDay(dia)
   const { events } = useCalendarEvents()
   const { tasks, toggleTask } = useTasks()
   const { all, items, addItem, updateItem, removeItem } = useDayPlan(dia)
   const [borrador, setBorrador] = useState<Borrador | null>(null)
+  const [verHorario, setVerHorario] = useState(false)
 
   const ahora = esHoy ? minutos : undefined
   const bloques = useMemo(
@@ -71,9 +78,7 @@ export function MiDia() {
     [dia, classes, events, items, ahora],
   )
 
-  const sinHora = items.filter((i) => !i.start)
   const todoElDia = events.filter((e) => ocurreEn(e, dia) && (!e.time || e.date !== dia))
-  const hechas = items.filter((i) => i.done).length
   const libre = bloques.reduce((s, b) => (b.tipo === 'libre' ? s + b.hasta - b.desde : s), 0)
 
   const enCurso = ahora == null ? undefined : bloques.find((b) => b.tipo !== 'libre' && ahora >= b.desde && ahora < b.hasta && !(b.tipo === 'plan' && b.item.done))
@@ -84,20 +89,33 @@ export function MiDia() {
     const yaEstan = new Set(items.map((i) => i.taskId).filter(Boolean))
     const tope = addDays(dia, 7)
     return tasks
-      .filter((t) => !t.done && !yaEstan.has(t.id))
+      // Lo que vence este día ya sale arriba, en la lista del día.
+      .filter((t) => !t.done && !yaEstan.has(t.id) && !tocaEseDia(t, dia, hoy))
       .filter((t) => (t.dueDate ? t.dueDate <= tope : t.urgency === 'urgente'))
       .sort(
         (a, b) =>
           (a.dueDate ?? '9').localeCompare(b.dueDate ?? '9') ||
           URGENCY_ORDER.indexOf(a.urgency) - URGENCY_ORDER.indexOf(b.urgency),
       )
-  }, [tasks, items, dia])
+  }, [tasks, items, dia, hoy])
 
   const atrasadas = useMemo(
     () =>
       esHoy ? all.filter((i) => !i.done && i.date < hoy && i.date >= addDays(hoy, -ARRASTRE)) : [],
     [all, esHoy, hoy],
   )
+
+  // Cuántas cosas abiertas tiene cada día de la tira: plan, pendientes y eventos.
+  const cosas = useMemo(() => {
+    const m = new Map<string, number>()
+    const sumar = (d: string) => m.set(d, (m.get(d) ?? 0) + 1)
+    const semana = weekDays(dia)
+    const planeados = new Set(all.map((i) => i.taskId).filter(Boolean))
+    for (const i of all) if (!i.done) sumar(i.date)
+    for (const t of tasks) if (!t.done && t.dueDate && !planeados.has(t.id)) sumar(t.dueDate)
+    for (const e of events) diasEnVentana(e, semana[0], semana[6]).forEach(sumar)
+    return m
+  }, [all, tasks, events, dia])
 
   function elegir(iso: string) {
     // `replace`: moverse por la tira no debe llenar el historial del botón «atrás».
@@ -106,6 +124,10 @@ export function MiDia() {
 
   function nuevo(extra: Partial<Borrador> = {}) {
     setBorrador({ date: dia, title: '', durationMin: 30, ...extra })
+  }
+
+  function llenar(desde: number, hasta: number) {
+    nuevo({ start: aHora(desde), durationMin: hasta - desde >= 60 ? 60 : 30 })
   }
 
   function planear(t: Task) {
@@ -127,16 +149,21 @@ export function MiDia() {
   }
 
   const diff = daysBetween(hoy, dia)
-  const titulo =
-    diff === 0 ? 'Mi día' : diff === 1 ? 'Mañana' : `${mayuscula(weekdayLong(dia))} ${dayNumber(dia)}`
+  const conDia = `${weekdayLong(dia)} ${dayNumber(dia)}`
+  const titulo = diff === 0 ? `Hoy, ${conDia}` : diff === 1 ? 'Mañana' : mayuscula(conDia)
+  const rotulo =
+    diff === 0
+      ? `${saludo(minutos)}, Juan Diego`
+      : diff === 1
+        ? `${mayuscula(weekdayLong(dia))}, ${formatShort(dia)}`
+        : `${mayuscula(relativeDay(dia, hoy))} · ${formatMonthYear(dia)}`
+  const delDia = diff === 0 ? 'hoy' : diff === 1 ? 'mañana' : `el ${weekdayLong(dia)}`
 
   return (
     <div className="flex flex-col gap-5 lg:gap-6">
       <header className="flex items-center gap-3 lg:items-end">
         <div className="min-w-0 flex-1">
-          <p className="text-caption font-medium text-content-muted lg:text-sm">
-            {mayuscula(weekdayLong(dia))} {dayNumber(dia)} · {formatMonthYear(dia)}
-          </p>
+          <p className="truncate text-caption font-medium text-content-muted lg:text-sm">{rotulo}</p>
           <h1 className="truncate text-title text-content lg:text-[32px] lg:leading-[38px]">{titulo}</h1>
         </div>
         {!esHoy && (
@@ -148,16 +175,10 @@ export function MiDia() {
             Hoy
           </button>
         )}
-        {/* En otro día sale también «Hoy»: en el celular el texto ya no cabe con el título. */}
-        <Button
-          variant="primary"
-          size="lg"
-          aria-label="Añadir al día"
-          className={cx(!esHoy && 'max-lg:w-12 max-lg:justify-center max-lg:px-0')}
-          onClick={() => nuevo()}
-        >
+        {/* Solo en el computador: en el celular está el «+» de la barra, y salían los dos. */}
+        <Button variant="primary" size="lg" aria-label="Añadir al día" className="max-lg:hidden" onClick={() => nuevo()}>
           <Plus size={17} aria-hidden />
-          <span className={cx(!esHoy && 'max-lg:hidden')}>Añadir</span>
+          Añadir
         </Button>
         <Link
           to={MAS_ITEM.to}
@@ -172,50 +193,18 @@ export function MiDia() {
         selected={dia}
         today={hoy}
         onSelect={elegir}
-        ocupado={(d) => all.some((i) => i.date === d && !i.done)}
+        ocupado={(d) => cosas.has(d)}
         sinClase={(d) => !cycleInfoFor(d, config).schoolDay}
         etiqueta={(d) => {
-          const n = all.filter((i) => i.date === d).length
+          const n = cosas.get(d) ?? 0
           return n === 0 ? 'Sin plan' : n === 1 ? '1 cosa' : `${n} cosas`
         }}
       />
 
-      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_1fr] lg:gap-6">
-        {/* Resumen: en el celular va primero; en el computador, arriba a la derecha. */}
-        <section className="flex flex-col gap-4 rounded-3xl bg-hero-to p-5 text-hero-fg lg:col-start-2 lg:row-start-1">
-          <div>
-            <p className="text-caption text-hero-fg/65">
-              {enCurso
-                ? `Ahora, hasta las ${hora12(aHora(enCurso.hasta % 1440))}`
-                : siguiente
-                  ? `${esHoy ? 'Después' : 'Empieza'}, a las ${hora12(aHora(siguiente.desde))}`
-                  : 'Nada más con hora'}
-            </p>
-            <p className="mt-0.5 line-clamp-2 text-xl font-semibold leading-7">
-              {nombreDe(enCurso ?? siguiente) ?? (libre > 0 ? 'Tienes el resto libre' : 'Día terminado')}
-            </p>
-            {enCurso && siguiente && (
-              <p className="mt-1 truncate text-caption text-hero-fg/65">
-                Luego {nombreDe(siguiente)}, a las {hora12(aHora(siguiente.desde))}
-              </p>
-            )}
-          </div>
-          <div className="flex items-end justify-between gap-4 text-caption">
-            <span>
-              <b className="tabular text-lg font-semibold">{hechas}</b>
-              <span className="text-hero-fg/65"> de {items.length} hechas</span>
-            </span>
-            <span className="text-hero-fg/65">{duracion(libre)} libres</span>
-          </div>
-          <div className="-mt-2 h-1.5 overflow-hidden rounded-full bg-hero-fg/15" aria-hidden>
-            <div
-              className="h-full rounded-full bg-brand transition-[width] duration-300"
-              style={{ width: items.length ? `${(hechas / items.length) * 100}%` : 0 }}
-            />
-          </div>
-        </section>
-
-        <section aria-label="Horario del día" className="flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-6">
+        {/* En el celular no va: las mismas cosas salen en la lista del día, los huecos en
+            «Ratos libres» y las clases en «Ver horario». */}
+        <section aria-label="Horario del día" className="hidden min-w-0 flex-col gap-3 lg:flex">
           {todoElDia.map((e) => (
             <p key={e.id} className="rounded-2xl bg-cat-soft-violet px-4 py-2.5 text-body font-semibold text-content">
               {e.title}
@@ -225,15 +214,23 @@ export function MiDia() {
           <Agenda
             bloques={bloques}
             ahora={ahora}
-            onHueco={(desde, hasta) =>
-              nuevo({ start: aHora(desde), durationMin: hasta - desde >= 60 ? 60 : 30 })
-            }
+            onHueco={llenar}
             onAbrir={setBorrador}
             onTachar={tachar}
           />
         </section>
 
-        <div className="flex min-w-0 flex-col gap-5 lg:col-start-2 lg:row-start-2">
+        <div className="flex min-w-0 flex-col gap-6">
+          <HeroDia
+            fecha={dia}
+            ahora={ahora}
+            enCurso={enCurso}
+            siguiente={siguiente}
+            libre={libre}
+            onVerHorario={() => setVerHorario(true)}
+            onIrA={elegir}
+          />
+
           {atrasadas.length > 0 && (
             <div className="flex items-center gap-3 rounded-3xl bg-warn-soft p-4">
               <p className="min-w-0 flex-1 text-body text-content">
@@ -251,32 +248,28 @@ export function MiDia() {
             </div>
           )}
 
-          {sinHora.length > 0 && (
-            <section className="flex flex-col gap-1 rounded-3xl border border-line bg-surface p-5">
-              <h2 className="mb-1 text-section text-content">En cualquier momento</h2>
-              {sinHora.map((i) => (
-                <div key={i.id} className="flex min-h-11 items-center gap-3">
-                  <CasillaHecho hecho={i.done} titulo={i.title} onClick={() => tachar(i)} />
-                  <button
-                    type="button"
-                    onClick={() => setBorrador(i)}
-                    className={cx(
-                      'min-w-0 flex-1 truncate text-left text-body',
-                      i.done ? 'text-content-muted line-through' : 'font-semibold text-content',
-                    )}
-                  >
-                    {i.title}
-                  </button>
-                  <span className="shrink-0 text-caption text-content-muted">{duracion(i.durationMin)}</span>
-                </div>
-              ))}
-            </section>
-          )}
+          <ParaHoy
+            key={dia}
+            dia={dia}
+            titulo={`Para ${delDia}`}
+            ahora={ahora}
+            items={items}
+            events={events}
+            tasks={tasks}
+            onTachar={tachar}
+            onAbrir={setBorrador}
+            onTacharPendiente={toggleTask}
+            onPlanear={planear}
+          />
+
+          <LoProximo despuesDe={dia > hoy ? dia : hoy} />
+
+          <HuecosLibres bloques={bloques} onHueco={llenar} />
 
           <section className="flex flex-col gap-2 rounded-3xl border border-line bg-surface p-5">
             <div className="mb-1 flex items-baseline justify-between gap-3">
               <h2 className="text-section text-content">Por planear</h2>
-              <Link to="/pendientes" className="text-caption font-semibold text-content-muted hover:text-content">
+              <Link to="/pendientes" className="-my-3 inline-flex min-h-11 items-center text-caption font-semibold text-content-muted hover:text-content">
                 Ver todos
               </Link>
             </div>
@@ -319,12 +312,14 @@ export function MiDia() {
         onSave={guardar}
         onRemove={removeItem}
       />
+
+      <DayScheduleSheet
+        open={verHorario}
+        onClose={() => setVerHorario(false)}
+        date={dia}
+        titulo={`Horario ${diff === 0 ? 'de hoy' : diff === 1 ? 'de mañana' : `del ${weekdayLong(dia)}`}`}
+        subtitulo={cycle.cycleDay ? `Día ${cycle.cycleDay}` : undefined}
+      />
     </div>
   )
-}
-
-function nombreDe(b: ReturnType<typeof armarDia>[number] | undefined): string | undefined {
-  if (!b || b.tipo === 'libre') return undefined
-  if (b.tipo === 'colegio') return 'Colegio'
-  return b.tipo === 'evento' ? b.evento.title : b.item.title
 }

@@ -5,19 +5,23 @@ import {
   PERSONAL_AREA_ORDER,
   TASK_KIND_META,
   TASK_KIND_ORDER,
-  URGENCY_META,
-  URGENCY_ORDER,
   type PersonalArea,
   type TaskKind,
   type TaskScope,
   type Urgency,
 } from '../../data/schoolTypes'
-import { useSchoolSetup, useTasks } from '../../hooks/useSchool'
-import { formatFull } from '../../lib/dates'
+import { useSchoolConfig, useSchoolSetup, useTasks } from '../../hooks/useSchool'
+import { avisar } from '../../lib/aviso'
+import { todayIso } from '../../lib/dates'
+import { diasDelPendiente } from '../../lib/diasRapidos'
 import { classList } from '../../lib/school'
 import { cx } from '../../lib/cx'
+import { CampoTitulo } from '../anadir/CampoTitulo'
+import { ElegirDia } from '../anadir/ElegirDia'
+import { ElegirImportancia } from '../anadir/ElegirImportancia'
 import { Button } from '../ui/Button'
-import { DateInput, Field, Select, TextArea, TextInput } from '../ui/Field'
+import { Field, GrupoCampo, Select, TextArea } from '../ui/Field'
+import { Pastilla } from '../ui/Pastilla'
 import { Sheet } from '../ui/Sheet'
 
 interface AddItemSheetProps {
@@ -52,6 +56,7 @@ export function AddItemSheet({
 }: AddItemSheetProps) {
   const { addTask } = useTasks()
   const { setup } = useSchoolSetup()
+  const { config } = useSchoolConfig()
   const cls = classCode ? setup.classes[classCode] : undefined
 
   const defaultScope: TaskScope = initialScope ?? (classCode ? 'colegio' : 'personal')
@@ -63,8 +68,8 @@ export function AddItemSheet({
   const [dueDate, setDueDate] = useState(date ?? '')
   const [urgency, setUrgency] = useState<Urgency>('normal')
   /**
-   * Materia elegida a mano cuando el formulario no viene de una clase (el «+» de la
-   * barra o Pendientes). Sin esto, una tarea del colegio quedaba sin materia y no
+   * Materia elegida a mano cuando el formulario no viene de una clase (Pendientes).
+   * Sin esto, una tarea del colegio quedaba sin materia y no
    * aparecía en su clase ni en el horario.
    */
   const [materia, setMateria] = useState(classCode ?? '')
@@ -82,8 +87,9 @@ export function AddItemSheet({
     setMateria(classCode ?? '')
   }, [open, date, initialKind, defaultScope, classCode])
 
+  const clean = title.trim()
+
   function save() {
-    const clean = title.trim()
     if (!clean) return
     addTask({
       scope,
@@ -95,6 +101,7 @@ export function AddItemSheet({
       classCode: scope === 'colegio' ? (classCode ?? (materia || undefined)) : undefined,
       area: scope === 'personal' ? area : undefined,
     })
+    avisar(scope === 'personal' ? 'Guardado en Pendientes, en Personal' : 'Guardado en Pendientes')
     onClose()
   }
 
@@ -109,15 +116,34 @@ export function AddItemSheet({
       open={open}
       onClose={onClose}
       title={titulo}
-      subtitle={date ? formatFull(date) : undefined}
+      protegida={clean !== ''}
       footer={
-        <Button variant="primary" size="lg" className="w-full justify-center" onClick={save}>
+        <Button
+          variant="primary"
+          size="lg"
+          className="w-full justify-center"
+          disabled={!clean}
+          onClick={save}
+        >
           Guardar
         </Button>
       }
     >
+      <CampoTitulo
+        value={title}
+        onChange={setTitle}
+        onEnter={save}
+        placeholder={
+          scope === 'personal'
+            ? 'Sacar la ropa de la lavadora'
+            : kind === 'examen'
+              ? 'Examen de la unidad 3'
+              : 'Terminar el taller'
+        }
+      />
+
       {!lockScope && !classCode && (
-        <Field label="¿De qué es?">
+        <GrupoCampo label="¿De qué es?">
           <div className="grid grid-cols-2 gap-1.5">
             {(
               [
@@ -125,28 +151,22 @@ export function AddItemSheet({
                 { value: 'personal' as const, label: 'Personal', Icon: House },
               ]
             ).map(({ value, label, Icon }) => (
-              <button
+              <Pastilla
                 key={value}
-                type="button"
+                tono="primary"
+                activa={scope === value}
                 onClick={() => setScope(value)}
-                aria-pressed={scope === value}
-                className={cx(
-                  'flex min-h-[44px] items-center justify-center gap-2 rounded-xl text-[13px] font-bold transition-colors',
-                  scope === value
-                    ? 'bg-primary text-primary-on'
-                    : 'bg-surface-2 text-content-muted hover:text-content',
-                )}
               >
                 <Icon size={16} aria-hidden />
                 {label}
-              </button>
+              </Pastilla>
             ))}
           </div>
-        </Field>
+        </GrupoCampo>
       )}
 
       {scope === 'colegio' ? (
-        <Field label="¿Qué es?">
+        <GrupoCampo label="¿Qué es?">
           <div className="grid grid-cols-4 gap-1.5">
             {TASK_KIND_ORDER.map((k) => {
               const meta = TASK_KIND_META[k]
@@ -154,6 +174,7 @@ export function AddItemSheet({
                 <button
                   key={k}
                   type="button"
+                  onMouseDown={(e) => e.preventDefault()}
                   onClick={() => {
                     setKind(k)
                     // Un examen casi siempre es lo más urgente: se marca solo, y se puede cambiar.
@@ -171,9 +192,9 @@ export function AddItemSheet({
               )
             })}
           </div>
-        </Field>
+        </GrupoCampo>
       ) : (
-        <Field label="¿De qué área?">
+        <GrupoCampo label="¿De qué área?">
           <div className="grid grid-cols-4 gap-1.5">
             {PERSONAL_AREA_ORDER.map((a) => {
               const meta = PERSONAL_AREA_META[a]
@@ -181,6 +202,7 @@ export function AddItemSheet({
                 <button
                   key={a}
                   type="button"
+                  onMouseDown={(e) => e.preventDefault()}
                   onClick={() => setArea(a)}
                   aria-pressed={area === a}
                   className={cx(
@@ -194,7 +216,7 @@ export function AddItemSheet({
               )
             })}
           </div>
-        </Field>
+        </GrupoCampo>
       )}
 
       {scope === 'colegio' && !classCode && (
@@ -212,20 +234,15 @@ export function AddItemSheet({
         </Field>
       )}
 
-      <Field label="Título">
-        <TextInput
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder={
-            scope === 'personal'
-              ? 'Sacar la ropa de la lavadora'
-              : kind === 'examen'
-                ? 'Examen de la unidad 3'
-                : 'Terminar el taller'
-          }
-          autoFocus
-        />
-      </Field>
+      <ElegirDia
+        label="Fecha"
+        valor={dueDate}
+        onChange={setDueDate}
+        dias={diasDelPendiente(todayIso(), scope === 'colegio' ? config : undefined)}
+        sinFecha
+      />
+
+      <ElegirImportancia valor={urgency} onChange={setUrgency} />
 
       <Field label="Detalle (opcional)">
         <TextArea
@@ -239,40 +256,6 @@ export function AddItemSheet({
           }
         />
       </Field>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Field label="Fecha" hint="Con fecha aparece en el calendario.">
-          <DateInput value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
-        </Field>
-
-        <Field label="Importancia">
-          <div className="flex flex-col gap-1.5">
-            {URGENCY_ORDER.map((u) => {
-              const meta = URGENCY_META[u]
-              return (
-                <button
-                  key={u}
-                  type="button"
-                  onClick={() => setUrgency(u)}
-                  aria-pressed={urgency === u}
-                  className={cx(
-                    'flex h-9 items-center gap-2 rounded-xl px-3 text-[13px] font-semibold transition-colors',
-                    urgency === u ? meta.color.solid : 'bg-surface-2 text-content-muted',
-                  )}
-                >
-                  <span
-                    className={cx(
-                      'h-2 w-2 rounded-full',
-                      urgency === u ? 'bg-on-solid' : meta.color.dot,
-                    )}
-                  />
-                  {meta.label}
-                </button>
-              )
-            })}
-          </div>
-        </Field>
-      </div>
     </Sheet>
   )
 }

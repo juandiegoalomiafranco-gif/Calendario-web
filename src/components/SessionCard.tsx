@@ -23,7 +23,7 @@ export function SessionCard({ session, date, completed }: SessionCardProps) {
     <Link
       to={`/dia/${date}/${session.id}`}
       className={cx(
-        'flex items-center gap-3 rounded-3xl border border-line bg-surface p-4 shadow-card transition-shadow hover:shadow-lg',
+        'flex items-center gap-3 rounded-3xl border border-line bg-surface p-4 shadow-sm transition-colors hover:bg-surface-2 active:bg-surface-2',
         completed && 'opacity-70',
       )}
     >

@@ -33,6 +33,7 @@ import { cx } from '../lib/cx'
 import { diasEnVentana, ocurreEn, rangoDeHoras, ultimoDia } from '../lib/eventos'
 import { FuenteInsignia } from '../components/calendar/FuenteInsignia'
 import { PageHeader } from '../components/layout/PageHeader'
+import { CasillaHecho } from '../components/midia/CasillaHecho'
 import { Button } from '../components/ui/Button'
 import { Card, CardHeader } from '../components/ui/Card'
 import { EventSheet } from '../components/calendar/EventSheet'
@@ -151,11 +152,13 @@ export function Calendario() {
                 <ChevronRight size={18} aria-hidden />
               </Button>
             </div>
-            <Button variant="primary" size="sm" onClick={() => setSheet({ open: true })}>
-              <CalendarPlus size={15} aria-hidden />
-              Nuevo evento
-            </Button>
           </>
+        }
+        principal={
+          <Button variant="primary" onClick={() => setSheet({ open: true })}>
+            <CalendarPlus size={16} aria-hidden />
+            Evento
+          </Button>
         }
       />
 
@@ -230,12 +233,12 @@ export function Calendario() {
                       <Bookmark
                         size={12}
                         strokeWidth={2.5}
-                        className="fill-current text-accent"
+                        className="shrink-0 fill-current text-accent"
                         aria-label="Evento importante"
                       />
                     )}
                     {holiday && (
-                      <PartyPopper size={11} className="text-warn" aria-label={`Festivo: ${holiday}`} />
+                      <PartyPopper size={11} className="shrink-0 text-warn" aria-label={`Festivo: ${holiday}`} />
                     )}
                   </span>
 
@@ -295,7 +298,7 @@ export function Calendario() {
             title={selected === today ? 'Hoy' : formatFull(selected)}
             action={
               <span className="text-xs font-semibold text-content-subtle">
-                {relativeDay(selected)}
+                {selected === today ? formatShort(selected) : relativeDay(selected)}
               </span>
             }
           />
@@ -351,7 +354,7 @@ export function Calendario() {
                         {e.important && (
                           <Bookmark
                             size={11}
-                            className="fill-current text-accent"
+                            className="shrink-0 fill-current text-accent"
                             aria-label="Importante"
                           />
                         )}
@@ -417,13 +420,7 @@ export function Calendario() {
                         {t.title}
                       </p>
                     </div>
-                    <input
-                      type="checkbox"
-                      checked={t.done}
-                      onChange={() => toggleTask(t.id)}
-                      aria-label={`Marcar ${t.title}`}
-                      className="h-5 w-5 shrink-0 rounded accent-ok"
-                    />
+                    <CasillaHecho hecho={t.done} titulo={t.title} onClick={() => toggleTask(t.id)} />
                   </div>
                 )
               })}

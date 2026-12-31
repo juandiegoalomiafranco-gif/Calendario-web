@@ -24,6 +24,7 @@ import {
   NotaDetalle,
   Pendientes,
   Progress,
+  SaludMuestra,
   Settings,
   Strength,
   Week,
@@ -43,6 +44,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Today />} />
             <Route path="/mi-dia" element={<MiDia />} />
+            <Route path="/salud-muestra" element={<SaludMuestra />} />
             <Route path="/memoria" element={<Memoria />} />
             <Route path="/colegio" element={<Colegio />} />
             <Route path="/colegio/clase/:code" element={<ClassDetail />} />

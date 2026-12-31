@@ -17,6 +17,10 @@ import { Button } from '../components/ui/Button'
 import { DateInput, Field, NumberInput, TextArea } from '../components/ui/Field'
 import { formatDayMonth } from '../lib/dates'
 
+/** Con coma decimal, igual que las gráficas de abajo. */
+const cifra = (v: number, minimo = 0) =>
+  v.toLocaleString('es-CO', { minimumFractionDigits: minimo, maximumFractionDigits: 1 })
+
 const SEED_FLAG = 'mivida:body-seeded:v1'
 
 /** Color de cada tendencia, tomado de los tokens de la paleta. */
@@ -105,7 +109,7 @@ export function BodyProgress() {
       <PageHeader
         title="Progreso corporal"
         description="Controles mensuales con Diego."
-        actions={
+        principal={
           <Button variant="primary" onClick={() => setShowForm((v) => !v)}>
             {showForm ? (
               <>
@@ -126,43 +130,43 @@ export function BodyProgress() {
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           <StatCard
             label="Peso"
-            value={latest.weightKg != null ? latest.weightKg.toFixed(1) : '—'}
+            value={latest.weightKg != null ? cifra(latest.weightKg, 1) : '—'}
             unit="kg"
             Icon={Scale}
             tone="bg-cat-soft-blue text-cat-blue"
             caption={
               deltas?.weight != null
-                ? `${deltas.weight >= 0 ? '+' : ''}${deltas.weight.toFixed(1)} kg desde el inicio`
+                ? `${deltas.weight >= 0 ? '+' : ''}${cifra(deltas.weight, 1)} kg desde el inicio`
                 : 'último control'
             }
           />
           <StatCard
             label="Suma 8 pliegues"
-            value={latest.suma8 != null ? String(latest.suma8) : '—'}
+            value={latest.suma8 != null ? cifra(latest.suma8) : '—'}
             unit="mm"
             Icon={Ruler}
             tone="bg-cat-soft-violet text-cat-violet"
             caption={
               deltas?.suma8 != null
-                ? `${deltas.suma8 >= 0 ? '+' : ''}${deltas.suma8.toFixed(0)} mm`
+                ? `${deltas.suma8 >= 0 ? '+' : ''}${cifra(deltas.suma8)} mm`
                 : 'menos es mejor'
             }
           />
           <StatCard
             label="% grasa (Yuhasz)"
-            value={latest.fatYuhaszPct != null ? latest.fatYuhaszPct.toFixed(1) : '—'}
+            value={latest.fatYuhaszPct != null ? cifra(latest.fatYuhaszPct, 1) : '—'}
             unit="%"
             Icon={FlaskConical}
             tone="bg-cat-soft-teal text-cat-teal"
             caption={
               deltas?.fat != null
-                ? `${deltas.fat >= 0 ? '+' : ''}${deltas.fat.toFixed(1)} %`
+                ? `${deltas.fat >= 0 ? '+' : ''}${cifra(deltas.fat, 1)} %`
                 : 'último control'
             }
           />
           <StatCard
             label="Cintura"
-            value={latest.cintura != null ? String(latest.cintura) : '—'}
+            value={latest.cintura != null ? cifra(latest.cintura) : '—'}
             unit="cm"
             Icon={Ruler}
             tone="bg-cat-soft-cyan text-cat-cyan"
@@ -261,16 +265,16 @@ export function BodyProgress() {
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-content">{formatDayMonth(c.date)}</p>
                     <p className="truncate text-xs tabular text-content-muted">
-                      {c.weightKg != null ? `${c.weightKg} kg` : ''}
-                      {c.suma8 != null ? ` · Σ8 ${c.suma8} mm` : ''}
-                      {c.fatYuhaszPct != null ? ` · ${c.fatYuhaszPct}% grasa` : ''}
+                      {c.weightKg != null ? `${cifra(c.weightKg)} kg` : ''}
+                      {c.suma8 != null ? ` · Σ8 ${cifra(c.suma8)} mm` : ''}
+                      {c.fatYuhaszPct != null ? ` · ${cifra(c.fatYuhaszPct)} % grasa` : ''}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => removeControl(c.id)}
                     aria-label={`Borrar control del ${c.date}`}
-                    className="shrink-0 text-content-subtle transition-colors hover:text-danger"
+                    className="-mr-1.5 grid h-7 w-7 place-items-center [@media(pointer:coarse)]:-mr-3 shrink-0 text-content-subtle transition-colors hover:text-danger"
                   >
                     <X size={14} aria-hidden />
                   </button>
@@ -288,7 +292,7 @@ export function BodyProgress() {
           {trends.map((t) => (
             <Card key={t.title}>
               <CardHeader title={t.title} />
-              <TrendLine points={t.points} color={t.color} decimals={t.decimals} />
+              <TrendLine title={t.title} points={t.points} color={t.color} decimals={t.decimals} />
             </Card>
           ))}
         </div>

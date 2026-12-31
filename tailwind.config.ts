@@ -57,6 +57,7 @@ export default {
           DEFAULT: token('brand'),
           strong: token('brand-strong'),
           soft: token('brand-soft'),
+          trazo: token('brand-trazo'),
           on: token('on-brand'),
         },
         /** Texto sobre fondos saturados: blanco en claro, casi negro en oscuro. */
@@ -71,6 +72,12 @@ export default {
         ok: { DEFAULT: token('ok'), soft: token('ok-soft') },
         warn: { DEFAULT: token('warn'), soft: token('warn-soft') },
         danger: { DEFAULT: token('danger'), soft: token('danger-soft') },
+        sueno: {
+          despierto: token('sueno-despierto'),
+          rem: token('sueno-rem'),
+          ligero: token('sueno-ligero'),
+          profundo: token('sueno-profundo'),
+        },
         cat,
         'cat-soft': catSoft,
       },
@@ -96,6 +103,7 @@ export default {
         sm: 'var(--shadow-sm)',
         card: 'var(--shadow-card)',
         lg: 'var(--shadow-lg)',
+        barra: 'var(--shadow-barra)',
       },
       transitionTimingFunction: {
         out: 'cubic-bezier(0.16, 1, 0.3, 1)',

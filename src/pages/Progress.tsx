@@ -145,12 +145,12 @@ export function Progress() {
       <Card padding="lg" className="flex items-center gap-5">
         <ProgressRing value={completionPct} size={104} strokeWidth={12}>
           <div className="text-center">
-            <p className="text-2xl font-extrabold tabular text-content">{completionPct}%</p>
+            <p className="text-2xl font-semibold tabular text-content">{completionPct}%</p>
           </div>
         </ProgressRing>
         <div className="min-w-0">
           <p className="text-sm text-content-muted">Sesiones completadas</p>
-          <p className="text-2xl font-extrabold tabular text-content">
+          <p className="text-2xl font-semibold tabular text-content">
             {completedCount} / {totalPlanned}
           </p>
           <p className="mt-2 text-sm text-content-muted">
@@ -208,12 +208,12 @@ export function Progress() {
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2 lg:gap-5">
         <Card>
           <CardHeader title="Cumplimiento por semana" />
-          <WeeklyBars bars={completionPerWeek} max={100} />
+          <WeeklyBars bars={completionPerWeek} max={100} vacio="Se llena cuando marques tu primera sesión." />
         </Card>
 
         <Card>
           <CardHeader title="Minutos por semana" />
-          <WeeklyBars bars={minutesPerWeek} />
+          <WeeklyBars bars={minutesPerWeek} vacio="Se llena cuando anotes cuánto duró una sesión." />
         </Card>
 
         {byActivity.length > 0 && (

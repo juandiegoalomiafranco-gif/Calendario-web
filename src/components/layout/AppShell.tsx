@@ -64,7 +64,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     // `.app-shell` es `fixed` a los cuatro bordes (ver index.css), y eso también sirve
-    // de referencia para la barra de abajo, que flota con `absolute` (ver BottomNav).
+    // de referencia para la barra de abajo, que va con `absolute` (ver BottomNav).
     <div className="app-shell flex flex-col bg-bg">
       <IconRail />
 
@@ -86,10 +86,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             style={teclado && !entera ? { paddingBottom: teclado + 24 } : undefined}
             className={cx(
               entera && 'h-full',
-              // Abajo deja sitio a la barra flotante (68 px + su margen + la zona segura)
+              // Abajo deja sitio a la barra (70 px + el «+» que asoma + la zona segura)
               // para que lo último de la página no quede escondido detrás.
               !entera &&
-                'mx-auto w-full max-w-2xl px-4 pb-[calc(env(safe-area-inset-bottom)+6.5rem)] pt-[calc(env(safe-area-inset-top)+1rem)]',
+                'mx-auto w-full max-w-2xl px-4 pb-[calc(env(safe-area-inset-bottom)+6rem)] pt-[calc(env(safe-area-inset-top)+1rem)]',
               !entera && 'sm:px-6 lg:max-w-[1600px] lg:px-8 lg:pb-12 lg:pt-7',
               showContext && 'xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start xl:gap-7',
             )}
